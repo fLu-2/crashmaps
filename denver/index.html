@@ -28,7 +28,7 @@ body{font-family:'DM Sans','DM Sans Fallback',system-ui,sans-serif;background:va
 
 /* Frame (DESIGN_RULES.md, Layout and spacing): one 1136 px container shared by header, hero, nav and sections */
 .wrap{max-width:calc(1136px + 2 * var(--gutter));margin-left:auto;margin-right:auto;padding-left:var(--gutter);padding-right:var(--gutter);width:100%}
-.frame{position:sticky;top:0;z-index:1100;background:rgba(8,9,13,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.frame{position:sticky;top:0;z-index:1100;background:#08090d;box-shadow:0 6px 16px rgba(0,0,0,.55)}
 .site-hdr{height:56px;border-bottom:1px solid var(--border)}
 .hdr-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .wordmark{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0}
@@ -312,14 +312,16 @@ main>.sec-hdr:first-child{margin-top:24px}
 .commute-field input{padding:10px 12px}
 .commute-go{width:100%;text-align:center;padding:11px}
 .commute-clear{width:100%;text-align:center;padding:11px}
-.map-toolbar-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:.65rem .75rem}
-.map-search{grid-column:1/-1;min-width:0}
-.commute-toggle,.map-filter-toggle{width:100%;justify-content:center}
+.map-toolbar-row{display:flex;flex-wrap:nowrap;gap:8px;padding:.65rem .75rem}
+.map-search{flex:1 1 auto;min-width:0}
+.map-search-go{display:none}
+.tb-icon{width:44px;min-width:44px;height:44px;padding:0;justify-content:center;flex-shrink:0}.tb-icon .tb-lbl{display:none}
 .map-msg{padding:0 .75rem .65rem}
-.map-legend{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 16px;padding:.75rem 1rem 0;background:transparent;border:0;border-radius:0}
+.map-legend{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:.75rem 1rem .25rem;background:transparent;border:0;border-radius:0}
+#mapLegend .lg-corr{display:none}
 .map-panel{padding:1rem 3.5rem 1rem 1rem}
 .map-nc{padding:.75rem 1rem}
-.chart-metro{padding:6px 10px}
+.chart-metro{padding:6px 30px 6px 10px;height:var(--h-std)}
 .map-btn,.commute-toggle,.map-filter-toggle,.commute-go,.commute-clear,.chart-metro,.map-metro-select,.mf-select,.btn-primary,.map-search input,.commute-field input{min-height:var(--h-std)}
 .chart-box{height:220px}.chart-box.tall{height:280px}.chart-box.short{height:180px}
 .rank-table{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -359,7 +361,8 @@ main>.sec-hdr:first-child{margin-top:24px}
 .yoy-chg{flex-shrink:0;text-align:right;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap}.yoy-chg .mono{font-size:14px}.yoy-chg-yrs{display:block;font-weight:400;font-size:12px;color:var(--text-dim)}
 .yoy-chg.fell{color:var(--fell)}.yoy-chg.flat{color:var(--text-dim)}.yoy-chg.rose{color:var(--rose)}
 .card-title{font-weight:600;font-size:15px}.card-sub{font-size:13px;color:var(--text-dim);margin-top:.15rem}
-.chart-metro{flex-shrink:0;max-width:46%;background:var(--bg);color:var(--text);border:var(--b-ctl);border-radius:var(--r-ctl);min-height:var(--h-compact);padding:4px 10px;font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:var(--t-color)}
+.chart-metro{flex-shrink:0;max-width:46%;background-color:#151826;color:var(--text);border:var(--b-ctl);border-radius:var(--r-ctl);min-height:var(--h-compact);padding:4px 30px 4px 10px;font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:var(--t-color);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238b90a8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.chart-metro:hover{border-color:var(--text-dim)}
 .chart-box{padding:.75rem 1rem 1rem;height:260px;position:relative}.chart-box.tall{height:340px}.chart-box.short{height:200px}
 .city-table{width:100%;border-collapse:collapse;font-size:.8rem}.city-table th{text-align:left;padding:.55rem 1rem;color:var(--text-dim);font-weight:500;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--border)}
 .city-table td{padding:.55rem 1rem;border-bottom:1px solid rgba(28,31,46,.5)}.city-table tr:hover{background:rgba(255,255,255,.02)}
@@ -394,6 +397,60 @@ main>.sec-hdr:first-child{margin-top:24px}
 .vz-statement p+p{margin-top:.75rem}
 .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--accent)}
 footer{text-align:center;padding:2rem 1rem;font-size:.75rem;color:var(--text-faint);border-top:1px solid var(--border)}
+/* Address search: when more than one place matches, a list to pick from (rows 60 px: street, then city) */
+.pick-list{padding:0 1rem .75rem}.pick-list[hidden]{display:none}
+.pick-head{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:13px;color:var(--text-dim);margin-bottom:6px}
+.pick-list ul{list-style:none;border:var(--b-ctl);border-radius:var(--r-ctl);overflow:hidden}
+.pick-btn{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:60px;padding:8px 12px;background:#151826;border:0;border-top:1px solid var(--border);color:var(--text);text-align:left;cursor:pointer;font-family:'DM Sans','DM Sans Fallback',sans-serif;transition:var(--t-color)}
+.pick-list li:first-child .pick-btn{border-top:0}.pick-btn:hover{background:#1a1d2b}
+.pick-l1{font-size:15px;font-weight:500;line-height:1.3}.pick-l2{font-size:13px;color:var(--text-dim);line-height:1.3}
+/* Commute: every hotspot within 1/4 mile of the drawn route is ringed and listed here (first 2, then all) */
+.route-list{border-top:1px solid var(--border);padding:.75rem 1.25rem;font-family:'DM Sans','DM Sans Fallback',sans-serif}.route-list[hidden]{display:none}
+.rl-head{font-size:13px;font-weight:500;color:var(--text-dim);margin-bottom:2px}
+.rl-rows{list-style:none}.rl-rows li[hidden]{display:none}
+.rl-row{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 0;background:none;border:0;border-top:1px solid rgba(28,31,46,.6);color:var(--text);text-align:left;cursor:pointer;font-family:inherit}
+.rl-rows li:first-child .rl-row{border-top:0}.rl-row:hover .rl-name{color:var(--accent)}
+.rl-name{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:1.3;transition:var(--t-color)}.rl-name small{display:block;font-size:12px;font-weight:400;color:var(--text-dim)}
+.rl-num{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:14px;color:var(--text);white-space:nowrap}
+.rl-more{margin-top:6px}
+/* Phones only (mobile redesign, Nov 28, 2026): short hero, map on the first screen, sections as collapsed cards */
+.m-hero,.m-intro,.m-only,.sec-toggle{display:none}
+@keyframes secIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:768px){
+.d-only{display:none!important}
+span.m-only{display:inline}div.m-only{display:block}
+.hero,#sec-01{display:none}
+.m-hero{display:block;padding:16px 0 12px;scroll-margin-top:var(--frame-h)}
+.m-kicker{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px;font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.m-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.m-h1{font-family:'Playfair Display','Playfair Display Fallback',serif;font-size:26px;font-weight:700;line-height:1.15;min-width:0}
+.m-copy .copy-link{min-width:44px;width:44px;height:44px;padding:0}.m-copy .copy-lbl{display:none}
+.m-chips{display:flex;gap:6px;align-items:stretch}
+.m-chip-yr{display:flex;align-items:center;font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px;color:var(--text-dim);flex-shrink:0}
+.m-chip{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;padding:6px;background:var(--card);border:var(--b-card);border-radius:var(--r-ctl);line-height:1.2}
+.m-chip-v{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:max(12px,min(14px,3.6vw));font-weight:500;color:var(--text);white-space:nowrap}.m-chip-v.deaths{color:var(--deaths)}
+.m-chip-l{font-size:12px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-card>.card-top{display:none}
+.map-card .map-toolbar{border-radius:12px 12px 0 0}
+.map-notes>summary{min-height:48px;line-height:1.35;padding-top:6px;padding-bottom:6px}
+.m-legend-more{display:flex;flex-wrap:wrap;gap:6px 16px;margin:.5rem 0 .75rem;color:var(--text)}
+.m-intro{display:block;margin-top:16px}.m-intro .hero-sub{font-size:15px;margin-bottom:0}
+.route-list{padding:.75rem 1rem}
+/* Collapsed section cards: mono label, one headline number, chevron; a tap opens the charts in place */
+main>.sec{margin-top:8px;scroll-margin-top:calc(var(--frame-h) + 8px)}
+#sec-02{margin-top:24px}
+.sec-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;background:var(--card);border:var(--b-card);border-radius:var(--r-card);color:var(--text);text-align:left;cursor:pointer;font-family:'DM Sans','DM Sans Fallback',sans-serif;transition:var(--t-color)}
+.sec-toggle:hover{background:#141725}
+.st-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.st-lbl{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px;font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.st-head{font-size:14px;color:var(--text-dim);line-height:1.35}
+.st-n{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:15px;font-weight:500;color:var(--text)}.st-t{color:var(--text);font-weight:500}
+.st-chev{display:inline-flex;color:var(--text-dim);transition:transform 200ms ease-out}
+.sec.open>.sec-toggle{border-color:#2a2e42}.sec.open>.sec-toggle .st-chev{transform:rotate(180deg)}
+.sec>.sec-body{display:none}
+.sec.open>.sec-body{display:block;animation:secIn 200ms ease-out}
+.sec .sec-hdr{margin-top:16px;margin-bottom:16px}.sec .sec-num{display:none}
+}
 
 </style>
 </head>
@@ -426,21 +483,19 @@ footer{text-align:center;padding:2rem 1rem;font-size:.75rem;color:var(--text-fai
         <div class="stat-cell"><div class="stat-val">5.3%</div><div class="stat-lbl">Speed-related rate (metro, 2025)</div></div>
     </div>
     
-    
-    
-    
 </div></section>
 
 <main id="main" class="wrap">
 <div class="load-error" id="loadError" role="alert" hidden><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/></svg><span>The crash data for this page did not load. Check your connection, then reload the page.</span><button type="button" class="btn-secondary" onclick="location.reload()">Reload</button></div>
 
 
-<!-- 01 CRASH MAP -->
+<!-- 01 CRASH MAP (phones: the short hero below replaces the page hero, so the map is on the first screen) -->
+<div class="m-hero"><div class="m-kicker">CDOT &middot; 2023&ndash;2025</div><div class="m-title"><h1 class="m-h1">Denver Metro crash map</h1><span class="m-copy" id="copySlot"></span></div><div class="m-chips" role="list" aria-label="Metro figures for 2025"><div class="m-chip-yr" aria-hidden="true">2025</div><div class="m-chip" role="listitem"><span class="m-chip-v">49,021</span><span class="m-chip-l">crashes</span></div><div class="m-chip" role="listitem"><span class="m-chip-v deaths">281</span><span class="m-chip-l">deaths</span></div><div class="m-chip" role="listitem"><span class="m-chip-v">777</span><span class="m-chip-l">pedestrian</span></div><div class="m-chip" role="listitem"><span class="m-chip-v">5.3%</span><span class="m-chip-l">speeding</span></div></div></div>
 <div class="sec-hdr" id="sec-01"><div class="sec-num">01 &mdash; Crash Map</div><h2 class="sec-title">Where It Happens</h2><p class="sec-desc">Search an address, filter by crash type, compare years, or enter your commute to see every crash hotspot along your route.</p></div>
 <div class="card map-card">
     <div class="card-top">
         <div><div class="card-title">Denver Metro Crash Map</div><div class="card-sub">65 intersections &middot; 17 cities &middot; CDOT 2023&ndash;2025</div></div>
-        <button type="button" class="btn-secondary copy-link" id="copyLink" title="Copy a link to this view: region, filters and year"><svg class="ico copy-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-lbl">Copy link</span></button>
+        <button type="button" class="btn-secondary copy-link" id="copyLink" aria-label="Copy link" title="Copy a link to this view: region, filters and year"><svg class="ico copy-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-lbl">Copy link</span></button>
         <span class="sr-only" id="copyStatus" role="status"></span>
     </div>
     <div class="map-toolbar">
@@ -448,15 +503,16 @@ footer{text-align:center;padding:2rem 1rem;font-size:.75rem;color:var(--text-fai
             <div class="map-search">
                 <span class="map-search-icon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
                 <span class="map-search-field">
-                    <input type="text" id="mapSearchInput" placeholder="Search an address" autocomplete="off" aria-label="Search an address on the map">
+                    <input type="text" id="mapSearchInput" placeholder="Search an address" autocomplete="off" enterkeyhint="search" aria-label="Search an address on the map">
                     <button type="button" class="map-search-x" id="mapSearchClear" aria-label="Clear search" hidden><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                 </span>
                 <button class="btn-primary map-search-go" id="mapSearchGo">Search</button>
             </div>
-            <button class="commute-toggle" id="commuteToggle" aria-expanded="false" aria-controls="commutePanel"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg> My commute</button>
-            <button class="map-filter-toggle" id="filterToggle" aria-expanded="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Filters</button>
+            <button class="commute-toggle tb-icon" id="commuteToggle" aria-expanded="false" aria-controls="commutePanel" aria-label="My commute"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg><span class="tb-lbl"> My commute</span></button>
+            <button class="map-filter-toggle tb-icon" id="filterToggle" aria-expanded="false" aria-label="Filters"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="tb-lbl"> Filters</span></button>
         </div>
         <div id="mapSearchMsg" class="map-msg" role="status" hidden></div>
+        <div class="pick-list" id="mapSearchPick" hidden></div>
         <div class="commute-panel" id="commutePanel">
             <div class="commute-field"><label>From (home)</label><input type="text" id="commuteFrom" placeholder="e.g. 123 Main St, Denver"></div>
             <div class="commute-field"><label>To (work)</label><input type="text" id="commuteTo" placeholder="e.g. Downtown Denver"></div>
@@ -571,9 +627,9 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
         <div class="map-legend" id="mapLegend">
             <div class="lg-item"><span class="lg-top" aria-hidden="true">1</span>Top 10</div>
             <div class="lg-item"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#ff4d4d" fill-opacity=".85" stroke="#fff" stroke-width="1"/></svg>Hotspot</div>
-            <div class="lg-item"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#9aa3b8" stroke-width="2" stroke-opacity=".55"/></svg>Highway</div><div class="lg-item"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#5b6174" stroke-width="2" stroke-opacity=".55"/></svg>Arterial</div>
+            <div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#9aa3b8" stroke-width="2" stroke-opacity=".55"/></svg>Highway</div><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#5b6174" stroke-width="2" stroke-opacity=".55"/></svg>Arterial</div>
             <div class="lg-item" id="lgCommute" hidden><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/></svg>Commute</div>
-            <div class="lg-item"><svg width="28" height="18" aria-hidden="true"><circle cx="5" cy="12" r="3" fill="#ff4d4d" fill-opacity=".85" stroke="#fff" stroke-width="1"/><circle cx="19" cy="9" r="7.5" fill="#ff4d4d" fill-opacity=".85" stroke="#fff" stroke-width="1"/></svg>Larger dot, more crashes</div>
+            <div class="lg-item"><svg width="28" height="18" aria-hidden="true"><circle cx="5" cy="12" r="3" fill="#ff4d4d" fill-opacity=".85" stroke="#fff" stroke-width="1"/><circle cx="19" cy="9" r="7.5" fill="#ff4d4d" fill-opacity=".85" stroke="#fff" stroke-width="1"/></svg><span class="d-only">Larger dot, more crashes</span><span class="m-only">Bigger dot = more crashes</span></div>
         </div>
         <div class="map-hint" id="mapHint" aria-hidden="true"></div>
         <div class="map-empty" id="mapEmpty" hidden></div>
@@ -582,13 +638,27 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
             <p>This interactive map renders fully when deployed to GitHub Pages or opened locally. All crash data, markers, corridors, and tools are loaded &mdash; they just need a basemap.</p>
         </div>
     </div>
+    <div class="route-list" id="commuteList" hidden></div>
     <div class="map-panel" id="mapPanel" hidden tabindex="-1" role="region" aria-label="Hotspot details"></div>
-    <p class="map-nc"><strong>Not on the map:</strong> 6,072 of 151,463 crashes (4.0%) have no usable coordinates in the CDOT records. They are counted in every total and chart on this page.</p>
-    <details class="chart-notes map-notes"><summary>About this map and your privacy</summary><div class="chart-notes-body"><p><strong class="lead-in">Privacy:</strong> This page has no backend, no analytics, and no cookies, and nothing you type is stored by crashmaps. Fonts and data come from crashmaps.org itself. Loading the map and charts fetches scripts from cdnjs (Cloudflare) and map tiles from CARTO, and each of those services sees your IP address. An address you search is sent to <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a>, and commute start and end points are sent to the public <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a> routing server. Those requests are subject to each service&rsquo;s privacy policy.</p></div></details>
+    <div class="d-only"><p class="map-nc"><strong>Not on the map:</strong> 6,072 of 151,463 crashes (4.0%) have no usable coordinates in the CDOT records. They are counted in every total and chart on this page.</p></div>
+    <details class="chart-notes map-notes"><summary><span class="d-only">About this map and your privacy</span><span class="m-only">6,072 crashes not on the map &middot; about this map and privacy</span></summary><div class="chart-notes-body"><div class="m-only"><p class="map-nc"><strong>Not on the map:</strong> 6,072 of 151,463 crashes (4.0%) have no usable coordinates in the CDOT records. They are counted in every total and chart on this page.</p><div class="m-legend-more"><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#9aa3b8" stroke-width="2" stroke-opacity=".55"/></svg>Highway</div><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#5b6174" stroke-width="2" stroke-opacity=".55"/></svg>Arterial</div></div></div><p><strong class="lead-in">Privacy:</strong> This page has no backend, no analytics, and no cookies, and nothing you type is stored by crashmaps. Fonts and data come from crashmaps.org itself. Loading the map and charts fetches scripts from cdnjs (Cloudflare) and map tiles from CARTO, and each of those services sees your IP address. An address you search is sent to <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a>, and commute start and end points are sent to the public <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a> routing server. Those requests are subject to each service&rsquo;s privacy policy.</p></div></details>
 </div>
+<div class="m-intro"><p class="hero-sub">Where, when, and why traffic crashes happen across Denver, Aurora, Thornton/Northglenn, Westminster, and 13 more cities &mdash; built from CDOT crash records.</p></div>
+<script>
+// Phones: the map fills the rest of the first screen under the short hero and the search row (min 300 px).
+// Set before the first paint, from the map's own position, so nothing jumps when the tiles arrive.
+(function(){const mq=window.matchMedia('(max-width:768px)'),el=document.getElementById('crashMap');
+  function fit(){if(!mq.matches){el.style.height='';return}const top=el.getBoundingClientRect().top+scrollY;el.style.height=Math.max(300,Math.round(innerHeight-top-8))+'px'}
+  fit();mq.addEventListener('change',fit);
+  // Copy link sits beside the phone title (the map card header is hidden on phones)
+  const cb=document.getElementById('copyLink'),slot=document.getElementById('copySlot'),home=cb&&cb.parentNode,anchor=cb&&cb.nextSibling;
+  function place(){if(!cb)return;if(mq.matches)slot.appendChild(cb);else home.insertBefore(cb,anchor)}
+  place();mq.addEventListener('change',place);
+})();
+</script>
 
 <!-- 02 LOOK UP YOUR STREET -->
-<div class="sec-hdr" id="sec-02"><div class="sec-num">02 &mdash; <span class="lbl-long">Look Up Your Street</span><span class="lbl-short">Your Street</span></div><h2 class="sec-title">How Safe Is Your Area?</h2><p class="sec-desc">Search any address or intersection to see a crash summary for that location. CDOT 2023&ndash;2025.</p></div>
+<section class="sec" id="sec-02" data-key="lookup"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-02"><span class="st-text"><span class="st-lbl">02 &middot; Lookup</span><span class="st-head">Search any address</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-02"><div class="sec-hdr"><div class="sec-num">02 &mdash; <span class="lbl-long">Look Up Your Street</span><span class="lbl-short">Your Street</span></div><h2 class="sec-title">How Safe Is Your Area?</h2><p class="sec-desc">Search any address or intersection to see a crash summary for that location. CDOT 2023&ndash;2025.</p></div>
 <div class="card" style="overflow:visible">
     <div style="padding:1.25rem">
         <div style="display:flex;gap:.5rem;align-items:stretch">
@@ -606,6 +676,7 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
                 <button class="map-btn" data-radius="0.008">0.5 mi</button>
             </div>
         </div>
+        <div class="pick-list" id="lookupPick" style="padding:0;margin-top:.75rem" hidden></div>
         <div id="lookupResult" style="display:none;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">
             <div id="lookupAddress" style="font-size:13px;color:var(--text-dim);margin-bottom:.75rem"></div>
             <div class="lookup-cols">
@@ -630,9 +701,10 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
         <div id="lookupNotFound" style="display:none;margin-top:1.25rem;border-top:1px solid var(--border)"><div class="empty-state warn" role="status"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/></svg><p><strong>Address not found within Denver Metro.</strong> This dashboard covers Denver Metro only. A street corner often works when an address does not.</p><button type="button" class="btn-secondary" data-lookup-focus>Search a nearby intersection</button></div></div>
     </div>
 </div>
+</div></section>
 
 <!-- 03 DANGEROUS INTERSECTIONS -->
-<div class="sec-hdr" id="sec-03"><div class="sec-num">03 &mdash; <span class="lbl-long">Dangerous Intersections</span><span class="lbl-short">Intersections</span></div><h2 class="sec-title">The Top 10 Crash Sites</h2><p class="sec-desc">Ranked by total crash volume across Denver Metro. Busy roads rank high partly because they carry more traffic.</p></div>
+<section class="sec" id="sec-03" data-key="top-10"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-03"><span class="st-text"><span class="st-lbl">03 &middot; Top 10</span><span class="st-head"><span class="st-n">406</span> crashes at #1, 2023&ndash;2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-03"><div class="sec-hdr"><div class="sec-num">03 &mdash; <span class="lbl-long">Dangerous Intersections</span><span class="lbl-short">Intersections</span></div><h2 class="sec-title">The Top 10 Crash Sites</h2><p class="sec-desc">Ranked by total crash volume across Denver Metro. Busy roads rank high partly because they carry more traffic.</p></div>
 <div class="card">
     <div class="card-top">
         <div>
@@ -652,15 +724,17 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
         <tbody id="intersectionBody"></tbody>
     </table>
 </div>
+</div></section>
 
 <!-- 04 CITY OVERVIEW -->
-<div class="sec-hdr" id="sec-04"><div class="sec-num">04 &mdash; <span class="lbl-long">City Overview</span><span class="lbl-short">By City</span></div><h2 class="sec-title">Crash Rates Across the Metro</h2><p class="sec-desc">How each city in Denver Metro compares on total crashes, deaths, and behavioral factors.</p></div>
+<section class="sec" id="sec-04" data-key="overview"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-04"><span class="st-text"><span class="st-lbl">04 &middot; Overview</span><span class="st-head"><span class="st-n">17</span> cities compared, 2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-04"><div class="sec-hdr"><div class="sec-num">04 &mdash; <span class="lbl-long">City Overview</span><span class="lbl-short">By City</span></div><h2 class="sec-title">Crash Rates Across the Metro</h2><p class="sec-desc">How each city in Denver Metro compares on total crashes, deaths, and behavioral factors.</p></div>
 <div class="card"><div class="card-top"><div><div class="card-title">City Comparison</div><div class="card-sub">All cities &middot; CDOT 2025</div></div><label class="cmp-pick">Show:<select class="chart-metro" id="cmpPick" aria-label="Measure shown in the comparison table"><option value="total">Crashes</option><option value="deaths" selected>Deaths</option><option value="impaired">DUI</option><option value="speed">Speed</option><option value="hitrun">Hit &amp; Run</option><option value="pedestrian">Ped</option></select></label></div>
 <div class="city-table-wrap" id="cmpWrap" tabindex="0" role="region" aria-label="City comparison table"><table class="city-table" id="cmpTable" data-show="deaths"><thead><tr><th>City</th><th class="num m-total">Crashes</th><th class="num m-deaths">Deaths</th><th class="num m-impaired">DUI</th><th class="num m-speed">Speed</th><th class="num m-hitrun">Hit &amp; Run</th><th class="num m-pedestrian">Ped</th><th class="cmp-bar" aria-hidden="true"></th></tr></thead><tbody id="cityTableBody"></tbody></table></div><details class="chart-notes"><summary>What each city includes</summary><div class="chart-notes-body"><div class="rn-list"><div class="rn-row"><span class="rn-name">Thornton/Northglenn</span><span>Thornton, Northglenn</span></div><div class="rn-row"><span class="rn-name">Commerce City/Adams Co.</span><span>Commerce City, Federal Heights, Bennett, Welby, Lochbuie, rest of Adams County</span></div><div class="rn-row"><span class="rn-name">Englewood/Arapahoe Co.</span><span>Englewood, Sheridan, Glendale, Cherry Hills Village, Greenwood Village, Foxfield, Deer Trail, rest of Arapahoe County</span></div><div class="rn-row"><span class="rn-name">Wheat Ridge/Jefferson Co.</span><span>Wheat Ridge, Edgewater, Lakeside, Morrison, Mountain View, Evergreen, Conifer, Aspen Park, Columbine, Indian Hills, rest of Jefferson County</span></div><div class="rn-row"><span class="rn-name">Broomfield</span><span>the City and County of Broomfield</span></div><div class="rn-row"><span class="rn-name">Parker/Douglas Co.</span><span>Parker, Highlands Ranch, Castle Pines, Larkspur, rest of Douglas County</span></div></div><p class="rn-foot">Every other city is that city alone. &ldquo;Rest of&rdquo; a county means the parts outside the cities listed separately.</p></div></details></div>
 <div class="card"><div class="card-top"><div><div class="card-title">Crashes Per 1,000 Residents</div><div class="card-sub">Population-adjusted crash rate &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="perCapitaChart"></canvas></div><details class="chart-notes"><summary>About this chart</summary><div class="chart-notes-body">Populations: U.S. Census Bureau estimates for July 1, 2025. Each region's population covers the same area as its crashes: the cities grouped under it and, for the four county regions, the rest of Adams, Arapahoe, Jefferson and Douglas counties.</div></details></div>
+</div></section>
 
 <!-- 05 WHEN IT HAPPENS -->
-<div class="sec-hdr" id="sec-05"><div class="sec-num">05 &mdash; When It Happens</div><h2 class="sec-title">The Calendar of Risk</h2><p class="sec-desc">Crash patterns by hour, day of week, and month across the metro.</p></div>
+<section class="sec" id="sec-05" data-key="when"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-05"><span class="st-text"><span class="st-lbl">05 &middot; When</span><span class="st-head">Busiest hour <span class="st-t">5&ndash;6 pm</span>, 2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-05"><div class="sec-hdr"><div class="sec-num">05 &mdash; When It Happens</div><h2 class="sec-title">The Calendar of Risk</h2><p class="sec-desc">Crash patterns by hour, day of week, and month across the metro.</p></div>
 <div class="grid-2">
     <div class="card"><div class="card-top"><div><div class="card-title">Crashes by Hour</div><div class="card-sub" id="hourlySub">All Metro &middot; CDOT 2025</div></div><select class="chart-metro" id="selHourly"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
 <option value="Aurora">Aurora</option>
@@ -731,12 +805,13 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 <option value="Wheat Ridge/Jefferson Co.">Wheat Ridge/Jefferson Co.</option>
 <option value="Broomfield">Broomfield</option>
 <option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box short"><canvas id="wdweChart"></canvas></div></div>
+</div></section>
 
 <!-- 06 YEAR OVER YEAR -->
-<div class="sec-hdr" id="sec-06"><div class="sec-num">06 &mdash; Year Over Year</div><h2 class="sec-title">Is the Metro Getting Safer?</h2><p class="sec-desc">3 years of CDOT records show how crashes, deaths, and behavioral factors are trending across Denver Metro.</p></div><div class="grid-3"><div class="card"><div class="card-top"><div><div class="card-title">Total Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyTotalChartChg"></div></div><div class="chart-box short"><canvas id="yoyTotalChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Deaths</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyDeathsChartChg"></div></div><div class="chart-box short"><canvas id="yoyDeathsChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Pedestrian Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyPedChartChg"></div></div><div class="chart-box short"><canvas id="yoyPedChart"></canvas></div></div></div><div class="grid-3"><div class="card"><div class="card-top"><div><div class="card-title">DUI Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyDuiChartChg"></div></div><div class="chart-box short"><canvas id="yoyDuiChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Speed-Related Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoySpeedChartChg"></div></div><div class="chart-box short"><canvas id="yoySpeedChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Hit-and-Run Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyHrChartChg"></div></div><div class="chart-box short"><canvas id="yoyHrChart"></canvas></div></div></div>
+<section class="sec" id="sec-06" data-key="year-over-year"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-06"><span class="st-text"><span class="st-lbl">06 &middot; Year/Year</span><span class="st-head">Crashes <span class="st-n">&darr; 4.5%</span>, 2023&ndash;2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-06"><div class="sec-hdr"><div class="sec-num">06 &mdash; Year Over Year</div><h2 class="sec-title">Is the Metro Getting Safer?</h2><p class="sec-desc">3 years of CDOT records show how crashes, deaths, and behavioral factors are trending across Denver Metro.</p></div><div class="grid-3"><div class="card"><div class="card-top"><div><div class="card-title">Total Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyTotalChartChg"></div></div><div class="chart-box short"><canvas id="yoyTotalChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Deaths</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyDeathsChartChg"></div></div><div class="chart-box short"><canvas id="yoyDeathsChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Pedestrian Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyPedChartChg"></div></div><div class="chart-box short"><canvas id="yoyPedChart"></canvas></div></div></div><div class="grid-3"><div class="card"><div class="card-top"><div><div class="card-title">DUI Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyDuiChartChg"></div></div><div class="chart-box short"><canvas id="yoyDuiChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Speed-Related Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoySpeedChartChg"></div></div><div class="chart-box short"><canvas id="yoySpeedChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Hit-and-Run Crashes</div><div class="card-sub">Metro-wide &middot; CDOT 2023&ndash;2025</div></div><div class="yoy-chg" id="yoyHrChartChg"></div></div><div class="chart-box short"><canvas id="yoyHrChart"></canvas></div></div></div></div></section>
 
 <!-- 07 SEVERITY -->
-<div class="sec-hdr" id="sec-07"><div class="sec-num">07 &mdash; Severity</div><h2 class="sec-title">How Bad Are the Crashes?</h2><p class="sec-desc">281 people died on Denver Metro roads in 2025. The severity breakdown counts crashes by their worst outcome: fatal, injury, or property damage only.</p></div><div class="card"><div class="card-top"><div><div class="card-title">Severity Breakdown</div><div class="card-sub">All Metro &middot; CDOT 2025 &middot; 49,021 crashes</div></div></div><div class="share-rows" role="list" aria-label="Crashes by worst outcome, 2025"><div class="share-row" role="listitem"><span class="share-name">Property damage only</span><span class="share-num">36,167</span><span class="share-pct">73.8%</span><span class="share-bar" aria-hidden="true"><span style="width:73.78%;background:var(--accent)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Injury crashes</span><span class="share-num">12,593</span><span class="share-pct">25.7%</span><span class="share-bar" aria-hidden="true"><span style="width:25.69%;background:var(--accent)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Fatal crashes</span><span class="share-num">261</span><span class="share-pct">0.5%</span><span class="share-bar" aria-hidden="true"><span style="width:0.53%;background:var(--deaths)"></span></span></div></div></div><div class="card"><div class="card-top"><div><div class="card-title">Deaths by City</div><div class="card-sub">CDOT 2025</div></div></div><div class="chart-box"><canvas id="fatalCityChart"></canvas></div><details class="chart-notes" hidden><summary>About this chart</summary><div class="chart-notes-body" id="fatalCityFootnote"></div></details></div><div class="grid-2"><div class="card"><div class="card-top"><div><div class="card-title">Crash Type Breakdown</div><div class="card-sub" id="typeSub">All Metro &middot; CDOT 2025</div></div><select class="chart-metro" id="selCrashType"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
+<section class="sec" id="sec-07" data-key="severity"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-07"><span class="st-text"><span class="st-lbl">07 &middot; Severity</span><span class="st-head"><span class="st-n">281</span> deaths in 2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-07"><div class="sec-hdr"><div class="sec-num">07 &mdash; Severity</div><h2 class="sec-title">How Bad Are the Crashes?</h2><p class="sec-desc">281 people died on Denver Metro roads in 2025. The severity breakdown counts crashes by their worst outcome: fatal, injury, or property damage only.</p></div><div class="card"><div class="card-top"><div><div class="card-title">Severity Breakdown</div><div class="card-sub">All Metro &middot; CDOT 2025 &middot; 49,021 crashes</div></div></div><div class="share-rows" role="list" aria-label="Crashes by worst outcome, 2025"><div class="share-row" role="listitem"><span class="share-name">Property damage only</span><span class="share-num">36,167</span><span class="share-pct">73.8%</span><span class="share-bar" aria-hidden="true"><span style="width:73.78%;background:var(--accent)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Injury crashes</span><span class="share-num">12,593</span><span class="share-pct">25.7%</span><span class="share-bar" aria-hidden="true"><span style="width:25.69%;background:var(--accent)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Fatal crashes</span><span class="share-num">261</span><span class="share-pct">0.5%</span><span class="share-bar" aria-hidden="true"><span style="width:0.53%;background:var(--deaths)"></span></span></div></div></div><div class="card"><div class="card-top"><div><div class="card-title">Deaths by City</div><div class="card-sub">CDOT 2025</div></div></div><div class="chart-box"><canvas id="fatalCityChart"></canvas></div><details class="chart-notes" hidden><summary>About this chart</summary><div class="chart-notes-body" id="fatalCityFootnote"></div></details></div><div class="grid-2"><div class="card"><div class="card-top"><div><div class="card-title">Crash Type Breakdown</div><div class="card-sub" id="typeSub">All Metro &middot; CDOT 2025</div></div><select class="chart-metro" id="selCrashType"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
 <option value="Aurora">Aurora</option>
 <option value="Thornton/Northglenn">Thornton/Northglenn</option>
 <option value="Westminster">Westminster</option>
@@ -768,10 +843,10 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 <option value="Englewood/Arapahoe Co.">Englewood/Arapahoe Co.</option>
 <option value="Wheat Ridge/Jefferson Co.">Wheat Ridge/Jefferson Co.</option>
 <option value="Broomfield">Broomfield</option>
-<option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box"><canvas id="factorsChart"></canvas></div><details class="chart-notes" hidden><summary>About this chart</summary><div class="chart-notes-body" id="factorCoverage"></div></details></div></div>
+<option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box"><canvas id="factorsChart"></canvas></div><details class="chart-notes" hidden><summary>About this chart</summary><div class="chart-notes-body" id="factorCoverage"></div></details></div></div></div></section>
 
 <!-- 08 DUI -->
-<div class="sec-hdr" id="sec-08"><div class="sec-num">08 &mdash; Impaired Driving</div><h2 class="sec-title">DUI Crashes Across the Metro</h2><p class="sec-desc">3,143 crashes in 2025 involved impairment &mdash; 6.4% of the total.</p></div><div class="card"><div class="card-top"><div><div class="card-title">DUI Rate by Hour</div><div class="card-sub" id="impHourSub">% of crashes involving DUI &middot; All Metro</div></div><select class="chart-metro" id="selImpHour"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
+<section class="sec" id="sec-08" data-key="dui"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-08"><span class="st-text"><span class="st-lbl">08 &middot; DUI</span><span class="st-head"><span class="st-n">3,143</span> DUI crashes in 2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-08"><div class="sec-hdr"><div class="sec-num">08 &mdash; Impaired Driving</div><h2 class="sec-title">DUI Crashes Across the Metro</h2><p class="sec-desc">3,143 crashes in 2025 involved impairment &mdash; 6.4% of the total.</p></div><div class="card"><div class="card-top"><div><div class="card-title">DUI Rate by Hour</div><div class="card-sub" id="impHourSub">% of crashes involving DUI &middot; All Metro</div></div><select class="chart-metro" id="selImpHour"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
 <option value="Aurora">Aurora</option>
 <option value="Thornton/Northglenn">Thornton/Northglenn</option>
 <option value="Westminster">Westminster</option>
@@ -787,10 +862,10 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 <option value="Englewood/Arapahoe Co.">Englewood/Arapahoe Co.</option>
 <option value="Wheat Ridge/Jefferson Co.">Wheat Ridge/Jefferson Co.</option>
 <option value="Broomfield">Broomfield</option>
-<option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box"><canvas id="impHourChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">DUI by City</div><div class="card-sub">Total DUI crashes &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="impCityChart"></canvas></div></div>
+<option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box"><canvas id="impHourChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">DUI by City</div><div class="card-sub">Total DUI crashes &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="impCityChart"></canvas></div></div></div></section>
 
 <!-- 09 SPEED -->
-<div class="sec-hdr" id="sec-09"><div class="sec-num">09 &mdash; Speed</div><h2 class="sec-title">Speed Kills Disproportionately</h2><p class="sec-desc">5.3% of crashes are speed-related. Parker/Douglas Co. has the highest rate at 8.2%.</p></div><div class="grid-2"><div class="card"><div class="card-top"><div><div class="card-title">Speed Rate by Hour</div><div class="card-sub" id="speedHourSub">% of crashes involving speed &middot; All Metro</div></div><select class="chart-metro" id="selSpeedHour"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
+<section class="sec" id="sec-09" data-key="speed"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-09"><span class="st-text"><span class="st-lbl">09 &middot; Speed</span><span class="st-head"><span class="st-n">5.3%</span> of crashes speed-related, 2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-09"><div class="sec-hdr"><div class="sec-num">09 &mdash; Speed</div><h2 class="sec-title">Speed Kills Disproportionately</h2><p class="sec-desc">5.3% of crashes are speed-related. Parker/Douglas Co. has the highest rate at 8.2%.</p></div><div class="grid-2"><div class="card"><div class="card-top"><div><div class="card-title">Speed Rate by Hour</div><div class="card-sub" id="speedHourSub">% of crashes involving speed &middot; All Metro</div></div><select class="chart-metro" id="selSpeedHour"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
 <option value="Aurora">Aurora</option>
 <option value="Thornton/Northglenn">Thornton/Northglenn</option>
 <option value="Westminster">Westminster</option>
@@ -822,12 +897,10 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 <option value="Englewood/Arapahoe Co.">Englewood/Arapahoe Co.</option>
 <option value="Wheat Ridge/Jefferson Co.">Wheat Ridge/Jefferson Co.</option>
 <option value="Broomfield">Broomfield</option>
-<option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box"><canvas id="speedZoneChart"></canvas></div><details class="chart-notes" hidden><summary>About this chart</summary><div class="chart-notes-body" id="szFootnote"></div></details></div></div><div class="card"><div class="card-top"><div><div class="card-title">Speed&#x27;s Share of Deaths</div><div class="card-sub">By city &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="speedFatalChart"></canvas></div><details class="chart-notes" hidden><summary>About this chart</summary><div class="chart-notes-body" id="spFatFootnote"></div></details></div>
-
-
+<option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box"><canvas id="speedZoneChart"></canvas></div><details class="chart-notes" hidden><summary>About this chart</summary><div class="chart-notes-body" id="szFootnote"></div></details></div></div><div class="card"><div class="card-top"><div><div class="card-title">Speed&#x27;s Share of Deaths</div><div class="card-sub">By city &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="speedFatalChart"></canvas></div><details class="chart-notes" hidden><summary>About this chart</summary><div class="chart-notes-body" id="spFatFootnote"></div></details></div></div></section>
 
 <!-- 10 HIT-AND-RUN -->
-<div class="sec-hdr" id="sec-10"><div class="sec-num">10 &mdash; Hit-and-Run</div><h2 class="sec-title">21.6% of Crashes Are Hit-and-Runs</h2><p class="sec-desc">10,610 hit-and-run crashes across the metro. Denver leads at 30.7%.</p></div><div class="card"><div class="card-top"><div><div class="card-title">Hit-and-Run Rate by Hour</div><div class="card-sub" id="hrHourSub">% of crashes that are H&amp;R &middot; All Metro</div></div><select class="chart-metro" id="selHrHour"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
+<section class="sec" id="sec-10" data-key="hit-and-run"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-10"><span class="st-text"><span class="st-lbl">10 &middot; Hit &amp; Run</span><span class="st-head"><span class="st-n">21.6%</span> of crashes hit-and-run, 2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-10"><div class="sec-hdr"><div class="sec-num">10 &mdash; Hit-and-Run</div><h2 class="sec-title">21.6% of Crashes Are Hit-and-Runs</h2><p class="sec-desc">10,610 hit-and-run crashes across the metro. Denver leads at 30.7%.</p></div><div class="card"><div class="card-top"><div><div class="card-title">Hit-and-Run Rate by Hour</div><div class="card-sub" id="hrHourSub">% of crashes that are H&amp;R &middot; All Metro</div></div><select class="chart-metro" id="selHrHour"><option value="all" selected>All Metro</option><option value="Denver">Denver</option>
 <option value="Aurora">Aurora</option>
 <option value="Thornton/Northglenn">Thornton/Northglenn</option>
 <option value="Westminster">Westminster</option>
@@ -843,25 +916,28 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 <option value="Englewood/Arapahoe Co.">Englewood/Arapahoe Co.</option>
 <option value="Wheat Ridge/Jefferson Co.">Wheat Ridge/Jefferson Co.</option>
 <option value="Broomfield">Broomfield</option>
-<option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box"><canvas id="hrHourChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Hit-and-Run Rate by City</div><div class="card-sub">% of crashes &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="hrCityChart"></canvas></div></div>
+<option value="Parker/Douglas Co.">Parker/Douglas Co.</option></select></div><div class="chart-box"><canvas id="hrHourChart"></canvas></div></div><div class="card"><div class="card-top"><div><div class="card-title">Hit-and-Run Rate by City</div><div class="card-sub">% of crashes &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="hrCityChart"></canvas></div></div></div></section>
 
 <!-- 11 PEDESTRIANS & CYCLISTS -->
-<div class="sec-hdr" id="sec-11"><div class="sec-num">11 &mdash; <span class="lbl-long">Pedestrians &amp; Cyclists</span><span class="lbl-short">Walk &amp; Bike</span></div><h2 class="sec-title">The Most Vulnerable on Metro Streets</h2><p class="sec-desc">777 pedestrian crashes, 670 cyclist crashes and 306 crashes involving a scooter or other personal device across the metro in 2025. Only crashes with a police report appear here. Many crashes, especially those involving pedestrians and cyclists, are never reported, so the true numbers are higher.</p></div><div class="card"><div class="card-top"><div><div class="card-title">Pedestrian &amp; Cyclist Crashes Per 1,000 Residents</div><div class="card-sub">Population-adjusted rate &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="pedCityChart"></canvas></div><details class="chart-notes"><summary>About this chart</summary><div class="chart-notes-body"><span class="mono" style="font-weight:600;color:var(--text)">777</span> pedestrian crashes in 2025. Denver accounts for 344 &mdash; 44% of the total, with 24% of the population.</div></details></div><div class="card"><div class="card-top"><div><div class="card-title">Where Pedestrians and Cyclists Are Hit</div><div class="card-sub">All Metro &middot; CDOT 2025 &middot; location as coded by CDOT</div></div></div><p class="loc-summary">In 2025, 36% of pedestrian crashes and 25% of cyclist crashes happened away from an intersection, counting driveways and alleys.</p><div class="loc-cols"><div class="loc-col"><div class="loc-head">Pedestrian crashes <span class="mono">777</span></div><div class="share-rows" role="list" aria-label="Pedestrian crashes by location, 2025"><div class="share-row" role="listitem"><span class="share-name">At an intersection</span><span class="share-num">436</span><span class="share-pct">56.1%</span><span class="share-bar" aria-hidden="true"><span style="width:56.11%;background:var(--ped)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Away from an intersection</span><span class="share-num">238</span><span class="share-pct">30.6%</span><span class="share-bar" aria-hidden="true"><span style="width:30.63%;background:var(--ped)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Intersection-related</span><span class="share-num">60</span><span class="share-pct">7.7%</span><span class="share-bar" aria-hidden="true"><span style="width:7.72%;background:var(--ped)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Driveway or alley</span><span class="share-num">38</span><span class="share-pct">4.9%</span><span class="share-bar" aria-hidden="true"><span style="width:4.89%;background:var(--ped)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Other place (ramp, path, parking lot)</span><span class="share-num">5</span><span class="share-pct">0.6%</span><span class="share-bar" aria-hidden="true"><span style="width:0.64%;background:var(--ped)"></span></span></div></div></div><div class="loc-col"><div class="loc-head">Cyclist crashes <span class="mono">670</span></div><div class="share-rows" role="list" aria-label="Cyclist crashes by location, 2025"><div class="share-row" role="listitem"><span class="share-name">At an intersection</span><span class="share-num">468</span><span class="share-pct">69.9%</span><span class="share-bar" aria-hidden="true"><span style="width:69.85%;background:var(--cyclist)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Driveway or alley</span><span class="share-num">96</span><span class="share-pct">14.3%</span><span class="share-bar" aria-hidden="true"><span style="width:14.33%;background:var(--cyclist)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Away from an intersection</span><span class="share-num">74</span><span class="share-pct">11.0%</span><span class="share-bar" aria-hidden="true"><span style="width:11.04%;background:var(--cyclist)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Intersection-related</span><span class="share-num">27</span><span class="share-pct">4.0%</span><span class="share-bar" aria-hidden="true"><span style="width:4.03%;background:var(--cyclist)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Other place (ramp, path, parking lot)</span><span class="share-num">5</span><span class="share-pct">0.7%</span><span class="share-bar" aria-hidden="true"><span style="width:0.75%;background:var(--cyclist)"></span></span></div></div></div></div></div>
+<section class="sec" id="sec-11" data-key="pedestrians"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-11"><span class="st-text"><span class="st-lbl">11 &middot; Ped/Bike</span><span class="st-head"><span class="st-n">777</span> pedestrian, <span class="st-n">670</span> cyclist crashes, 2025</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-11"><div class="sec-hdr"><div class="sec-num">11 &mdash; <span class="lbl-long">Pedestrians &amp; Cyclists</span><span class="lbl-short">Walk &amp; Bike</span></div><h2 class="sec-title">The Most Vulnerable on Metro Streets</h2><p class="sec-desc">777 pedestrian crashes, 670 cyclist crashes and 306 crashes involving a scooter or other personal device across the metro in 2025. Only crashes with a police report appear here. Many crashes, especially those involving pedestrians and cyclists, are never reported, so the true numbers are higher.</p></div><div class="card"><div class="card-top"><div><div class="card-title">Pedestrian &amp; Cyclist Crashes Per 1,000 Residents</div><div class="card-sub">Population-adjusted rate &middot; CDOT 2025</div></div></div><div class="chart-box"><canvas id="pedCityChart"></canvas></div><details class="chart-notes"><summary>About this chart</summary><div class="chart-notes-body"><span class="mono" style="font-weight:600;color:var(--text)">777</span> pedestrian crashes in 2025. Denver accounts for 344 &mdash; 44% of the total, with 24% of the population.</div></details></div><div class="card"><div class="card-top"><div><div class="card-title">Where Pedestrians and Cyclists Are Hit</div><div class="card-sub">All Metro &middot; CDOT 2025 &middot; location as coded by CDOT</div></div></div><p class="loc-summary">In 2025, 36% of pedestrian crashes and 25% of cyclist crashes happened away from an intersection, counting driveways and alleys.</p><div class="loc-cols"><div class="loc-col"><div class="loc-head">Pedestrian crashes <span class="mono">777</span></div><div class="share-rows" role="list" aria-label="Pedestrian crashes by location, 2025"><div class="share-row" role="listitem"><span class="share-name">At an intersection</span><span class="share-num">436</span><span class="share-pct">56.1%</span><span class="share-bar" aria-hidden="true"><span style="width:56.11%;background:var(--ped)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Away from an intersection</span><span class="share-num">238</span><span class="share-pct">30.6%</span><span class="share-bar" aria-hidden="true"><span style="width:30.63%;background:var(--ped)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Intersection-related</span><span class="share-num">60</span><span class="share-pct">7.7%</span><span class="share-bar" aria-hidden="true"><span style="width:7.72%;background:var(--ped)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Driveway or alley</span><span class="share-num">38</span><span class="share-pct">4.9%</span><span class="share-bar" aria-hidden="true"><span style="width:4.89%;background:var(--ped)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Other place (ramp, path, parking lot)</span><span class="share-num">5</span><span class="share-pct">0.6%</span><span class="share-bar" aria-hidden="true"><span style="width:0.64%;background:var(--ped)"></span></span></div></div></div><div class="loc-col"><div class="loc-head">Cyclist crashes <span class="mono">670</span></div><div class="share-rows" role="list" aria-label="Cyclist crashes by location, 2025"><div class="share-row" role="listitem"><span class="share-name">At an intersection</span><span class="share-num">468</span><span class="share-pct">69.9%</span><span class="share-bar" aria-hidden="true"><span style="width:69.85%;background:var(--cyclist)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Driveway or alley</span><span class="share-num">96</span><span class="share-pct">14.3%</span><span class="share-bar" aria-hidden="true"><span style="width:14.33%;background:var(--cyclist)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Away from an intersection</span><span class="share-num">74</span><span class="share-pct">11.0%</span><span class="share-bar" aria-hidden="true"><span style="width:11.04%;background:var(--cyclist)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Intersection-related</span><span class="share-num">27</span><span class="share-pct">4.0%</span><span class="share-bar" aria-hidden="true"><span style="width:4.03%;background:var(--cyclist)"></span></span></div><div class="share-row" role="listitem"><span class="share-name">Other place (ramp, path, parking lot)</span><span class="share-num">5</span><span class="share-pct">0.7%</span><span class="share-bar" aria-hidden="true"><span style="width:0.75%;background:var(--cyclist)"></span></span></div></div></div></div></div></div></section>
 
 <!-- 12 VISION ZERO -->
-<div class="sec-hdr" id="sec-12"><div class="sec-num">12 &mdash; <span class="lbl-long">Vision Zero</span><span class="lbl-short">Vision Zero</span></div><h2 class="sec-title">Vision Zero: Progress Toward Zero</h2><p class="sec-desc">The City and County of Denver adopted Vision Zero in 2017, setting a target of 0 traffic deaths by 2030. The baseline was 51 deaths in 2017. The chart counts deaths in the City and County of Denver only; the other sections of this dashboard cover the wider metro.</p></div>
+<section class="sec" id="sec-12" data-key="vision-zero"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-12"><span class="st-text"><span class="st-lbl">12 &middot; Vision Zero</span><span class="st-head">Goal: <span class="st-n">0</span> deaths by 2030</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-12">
+<div class="sec-hdr"><div class="sec-num">12 &mdash; <span class="lbl-long">Vision Zero</span><span class="lbl-short">Vision Zero</span></div><h2 class="sec-title">Vision Zero: Progress Toward Zero</h2><p class="sec-desc">The City and County of Denver adopted Vision Zero in 2017, setting a target of 0 traffic deaths by 2030. The baseline was 51 deaths in 2017. The chart counts deaths in the City and County of Denver only; the other sections of this dashboard cover the wider metro.</p></div>
 <div class="card"><div class="card-top"><div><div class="card-title">Deaths: Goal vs. Actual</div><div class="card-sub">City and County of Denver only &middot; 2017 baseline &middot; 2023&ndash;2030</div></div></div><div class="chart-box"><canvas id="vzChart"></canvas></div></div>
 
+</div></section>
 
 <!-- 13 SOURCES -->
-<div class="sec-hdr" id="sec-13"><div class="sec-num">13 &mdash; Sources</div><h2 class="sec-title">Where This Data Comes From</h2></div>
+<section class="sec" id="sec-13" data-key="sources"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-13"><span class="st-text"><span class="st-lbl">13 &middot; Sources</span><span class="st-head"><span class="st-n">2</span> sources</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-13"><div class="sec-hdr"><div class="sec-num">13 &mdash; Sources</div><h2 class="sec-title">Where This Data Comes From</h2></div>
 <div class="meth-grid">
 <div class="meth-card"><div class="meth-title"><div class="dot"></div>CDOT Crash Listing</div><div class="meth-text">Crash records from the Colorado Department of Transportation Statewide Crash Listing. 49,021 records for 2025, covering 17 city groups in the Denver metro area.<br><br><a href="https://www.codot.gov/safety/traffic-safety/data-analysis/crash-data" target="_blank" rel="noopener noreferrer">CDOT Crash Data &rarr;</a></div></div>
 <div class="meth-card"><div class="meth-title"><div class="dot"></div>Denver Vision Zero</div><div class="meth-text">Denver adopted Vision Zero in 2017, committing to eliminate traffic fatalities and serious injuries by 2030.<br><br><a href="https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Vision-Zero" target="_blank" rel="noopener noreferrer">Vision Zero Denver &rarr;</a></div></div>
 </div>
+</div></section>
 
 <!-- 14 METHODOLOGY -->
-<div class="sec-hdr" id="sec-14"><div class="sec-num">14 &mdash; Methodology</div><h2 class="sec-title">How I Built This</h2></div>
+<section class="sec" id="sec-14" data-key="methodology"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-14"><span class="st-text"><span class="st-lbl">14 &middot; Methods</span><span class="st-head"><span class="st-n">6</span> notes on how the data was processed</span></span><span class="st-chev" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="sec-body" id="sb-14"><div class="sec-hdr"><div class="sec-num">14 &mdash; Methodology</div><h2 class="sec-title">How I Built This</h2></div>
 <div class="meth-grid">
 <div class="meth-card"><div class="meth-text"><strong class="lead-in">Underreporting:</strong> Only crashes with a police report appear here. Many crashes, especially those involving pedestrians and cyclists, are never reported, so the true numbers are higher.</div></div>
 <div class="meth-card"><div class="meth-text"><strong class="lead-in">Scooters and e-bikes:</strong> CDOT records e-scooter riders as their own non-motorist type (&ldquo;Scooter&rdquo;), separate from pedestrians, along with other personal conveyances; both are counted here as scooters and other personal devices. E-bikes have no separate code and are counted with bicycles.</div></div>
@@ -870,6 +946,7 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 <div class="meth-card"><div class="meth-text"><strong class="lead-in">Behavioral flags:</strong> DUI from alcohol/marijuana/drug suspected fields. Speed from contributing factor text and speed-over-limit detection (>10 mph over). Hit-and-run from TU hit-and-run boolean fields. Pedestrian and cyclist from crash type text.</div></div>
 <div class="meth-card"><div class="meth-text"><strong class="lead-in">Hotspots:</strong> Each hotspot counts every crash within 300 m of its busiest point, so a freeway interchange includes its ramps and can span up to about 600 m. 2 of the 65 hotspots on this page come from records that give a street with no cross street. Those are grouped by 200-metre square and labelled &ldquo;[street] near [nearest cross street]&rdquo;, with the cross street taken from OpenStreetMap. The count covers every crash in the square, including crashes on the other streets inside it. Squares next to each other are listed separately.</div></div>
 </div>
+</div></section>
 
 </main>
 <footer><p>Data: <a href="https://www.codot.gov/safety/traffic-safety/data-analysis/crash-data" target="_blank" rel="noopener noreferrer">CDOT Crash Data</a> &middot; <a href="https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Vision-Zero" target="_blank" rel="noopener noreferrer">Vision Zero Denver</a> &middot; <a href="https://www.codot.gov" target="_blank" rel="noopener noreferrer">CDOT</a><br>Unofficial. Built from public agency records, which the agencies do not guarantee to be complete or accurate; not for legal use. Intersection names and route lines &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors (ODbL).<br>Built for <a href="https://www.reddit.com/r/Denver" target="_blank" rel="noopener noreferrer">r/Denver</a> &middot; <a href="https://buymeacoffee.com/flu.2" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></footer>
@@ -896,6 +973,60 @@ const fmtN=v=>Number(v||0).toLocaleString('en-US');
 const PAL={count:'#ff4d4d',deaths:'#e5534b',ped:'#e0a23c',cyclist:'#4f9cf0',fell:'#22a565',flat:'#6b7280',rose:'#e5534b',neutral:'#8b90a8',muted:'#3a3f55'};
 function chartColor(measure,alpha){const h=PAL[measure]||PAL.count;if(alpha==null)return h;const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+alpha+')';}
 const fmtR1=v=>Number(v||0).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+// === GEOCODING (Nominatim): one helper for the map search, the street lookup and the commute ===
+// Limited to the dashboard's coverage area (viewbox from the located crashes, bounded=1). Up to 10 answers:
+// places that share one street address (a station and the shops in it) count as one place, the building or
+// the address itself is kept over a shop inside it, and places in the town the reader typed come first.
+// Ordinal words are written as numbers first ("Third Ave" also finds "3rd Avenue"). The answer language is
+// fixed, so every device and browser gets the same answer for the same words.
+const GEO_VIEWBOX='-105.408,40.360,-104.004,39.120',GEO_KW=["denver", "aurora", "lakewood", "arvada", "westminster", "thornton", "wheat ridge", "englewood", "littleton", "golden", "commerce city", "broomfield"],GEO_APPEND='Denver CO';
+const GEO_ORD={first:'1st',second:'2nd',third:'3rd',fourth:'4th',fifth:'5th',sixth:'6th',seventh:'7th',eighth:'8th',ninth:'9th',tenth:'10th',eleventh:'11th',twelfth:'12th',thirteenth:'13th',fourteenth:'14th',fifteenth:'15th',sixteenth:'16th',seventeenth:'17th',eighteenth:'18th',nineteenth:'19th',twentieth:'20th'};
+const GEO_ORD_RE=new RegExp('\\b('+Object.keys(GEO_ORD).join('|')+')\\b','gi');
+const GEO_TYPE={avenue:'Ave',street:'St',boulevard:'Blvd',road:'Rd',drive:'Dr',parkway:'Pkwy',highway:'Hwy',expressway:'Expy',freeway:'Fwy',place:'Pl',court:'Ct',lane:'Ln',terrace:'Ter',circle:'Cir'};
+const GEO_DIR={north:'N',south:'S',east:'E',west:'W',northeast:'NE',northwest:'NW',southeast:'SE',southwest:'SW'};
+const GEO_POI=['amenity','shop','tourism','leisure','craft','healthcare','club','emergency'];
+// "Pennsylvania Avenue Northwest" -> "Pennsylvania Ave NW"; never the first word ("Avenue of the Americas", "North Ave")
+function geoRoad(r){const w=String(r||'').split(' ');return w.map((x,i)=>{const k=x.toLowerCase();
+  if(i>0&&GEO_TYPE[k])return GEO_TYPE[k];if(w.length>2&&(i===0||i===w.length-1)&&GEO_DIR[k])return GEO_DIR[k];return x}).join(' ')}
+function geoPlace(d){
+  const a=d.address||{},road=a.road||a.pedestrian||a.footway||a.cycleway||'';
+  const city=a.city||a.town||a.village||a.hamlet||a.municipality||a.county||'';
+  let hood=a.suburb||a.quarter||a.city_district||a.neighbourhood||'';
+  if(hood&&city&&hood.endsWith(' '+city))hood=hood.slice(0,-city.length-1);
+  if(hood===city)hood='';
+  const st=road?((a.house_number?a.house_number+' ':'')+geoRoad(road)):'';
+  const nm=d.name&&d.name!==road&&d.name!==a.house_number?d.name:'';
+  const line1=st||nm||String(d.display_name||'').split(',')[0];
+  const where=city+(hood?' ('+hood+')':'');
+  return {lat:parseFloat(d.lat),lon:parseFloat(d.lon),line1,where,line2:(nm&&st?nm+' · ':'')+where,label:line1+(where?', '+where:''),
+    key:(a.house_number||'')+'|'+String(road||nm).toLowerCase()+'|'+city.toLowerCase(),poi:GEO_POI.indexOf(d.category)>=0,city:city.toLowerCase()};
+}
+function geoFetch(q){return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=10&bounded=1&accept-language=en-US&viewbox='+GEO_VIEWBOX+'&q='+encodeURIComponent(q))
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
+// Resolves to up to 5 places, best first. One request, or two in a row when the ordinal rewrite finds nothing.
+function geocodeAll(raw){
+  const typed=String(raw).trim(),lower=typed.toLowerCase();
+  const q=GEO_KW.some(k=>lower.includes(k))?typed:typed+' '+GEO_APPEND;
+  const norm=q.replace(GEO_ORD_RE,w=>GEO_ORD[w.toLowerCase()]);
+  const req=norm!==q?geoFetch(norm).then(d=>d.length?d:geoFetch(q)):geoFetch(q);
+  return req.then(data=>{
+    const groups=[],byKey={};
+    data.forEach((d,i)=>{const p=geoPlace(d);p.i=i;const g=byKey[p.key];
+      if(!g){byKey[p.key]=p;groups.push(p)}else if(g.poi&&!p.poi){Object.assign(g,p,{i:g.i})}});
+    const named=p=>p.city&&lower.indexOf(p.city)>=0?0:1;
+    groups.sort((a,b)=>named(a)-named(b)||a.i-b.i);
+    return groups.slice(0,5);
+  });
+}
+// A list to pick from when more than one place matches: street on line 1, city or neighborhood on line 2
+function geoPick(box,places,onPick){
+  box.innerHTML='<ul></ul>';const ul=box.firstChild;
+  places.forEach(p=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='pick-btn';
+    b.innerHTML='<span class="pick-l1"></span><span class="pick-l2"></span>';b.firstChild.textContent=p.line1;b.lastChild.textContent=p.line2||p.where;
+    b.addEventListener('click',()=>{box.hidden=true;box.innerHTML='';onPick(p)});li.appendChild(b);ul.appendChild(li)});
+  box.hidden=false;
+}
 const TT={backgroundColor:'#1c1f2e',titleColor:'#e8eaf0',bodyColor:'#8b90a8',borderColor:'#2a2e42',borderWidth:1,padding:isMobile?8:12,cornerRadius:8};
 const hourLabels=['12a','1a','2a','3a','4a','5a','6a','7a','8a','9a','10a','11a','12p','1p','2p','3p','4p','5p','6p','7p','8p','9p','10p','11p'];
 const phoneMQc=window.matchMedia('(max-width:768px)');
@@ -1413,7 +1544,6 @@ const mapCenter = [39.7392, -104.9903];
 const mapZoom = 11;
 const cityZooms = {"all": {"center": [39.7392, -104.9903], "zoom": 11}, "Denver": {"center": [39.7453, -104.9545], "zoom": 13}, "Aurora": {"center": [39.7172, -104.8329], "zoom": 13}, "Thornton/Northglenn": {"center": [39.8625, -104.9867], "zoom": 13}, "Wheat Ridge/Jefferson Co.": {"center": [39.7841, -105.1096], "zoom": 13}, "Arvada": {"center": [39.7912, -105.0814], "zoom": 13}, "Lakewood": {"center": [39.7214, -105.0735], "zoom": 13}, "Lone Tree": {"center": [39.5363, -104.8683], "zoom": 13}, "Commerce City/Adams Co.": {"center": [39.8333, -104.9437], "zoom": 13}, "Englewood/Arapahoe Co.": {"center": [39.6331, -104.936], "zoom": 13}, "Parker/Douglas Co.": {"center": [39.5508, -104.9009], "zoom": 13}, "Brighton": {"center": [39.9722, -104.8275], "zoom": 13}, "Westminster": {"center": [39.8604, -105.0543], "zoom": 13}};
 const corridorData=D.corridors;
-const searchViewbox = '-105.20,39.55,-104.70,39.95';
 const searchCity = 'Denver Metro';
 
 let markerLayer=L.layerGroup();
@@ -1424,6 +1554,7 @@ let searchMarker=null;
 let commuteRoute=null;
 let commuteMarkers=L.layerGroup();
 let nearbyHighlights=L.layerGroup();
+let lastRanked=[];
 // Phones (<=768 px) show hotspot details in a panel under the map; touch screens pan with two fingers
 const phoneMQ=window.matchMedia('(max-width:768px)');
 const coarse=window.matchMedia('(pointer:coarse)').matches;
@@ -1551,6 +1682,7 @@ function renderMarkers(){
         const crashes=yr==='all'?s.count:((s.by_year && s.by_year[yr])?s.by_year[yr]:0);
         return {...s,crashes};
     }).sort((a,b)=>b.crashes-a.crashes);
+    lastRanked=ranked;
     const zoom=map.getZoom();
     const zoomScale=Math.max(0.35,Math.min(1,(zoom-9)/5));
     const maxCrashes=ranked.length>0?ranked[0].crashes:1;
@@ -1616,33 +1748,33 @@ function clearSearch(){
     if(searchMarker){map.removeLayer(searchMarker);searchMarker=null}
     nearbyHighlights.clearLayers();map.closePopup();
 }
-// The × in the search box and Escape: pin, rings, popup and message go; zoom and position stay
-function resetSearch(){searchSeq++;clearSearch();stateMsg(searchMsgEl,'','')}
+// The × in the search box and Escape: pin, rings, popup, pick list and message go; zoom and position stay
+const pickEl=document.getElementById('mapSearchPick');
+function hidePick(){pickEl.hidden=true;pickEl.innerHTML=''}
+function resetSearch(){searchSeq++;clearSearch();hidePick();stateMsg(searchMsgEl,'','')}
+// The status always names the town: "Showing 1200 3rd Ave, San Diego (Downtown)"
+function showPlace(p){
+    clearSearch();
+    map.flyTo([p.lat,p.lon],15,{duration:1});
+    searchMarker=L.marker([p.lat,p.lon],{keyboard:false,interactive:false,zIndexOffset:2000,
+        icon:L.divIcon({html:'<div class="pin-marker"></div>',className:'',iconSize:[20,20],iconAnchor:[10,10]})
+    }).addTo(map);
+    const n=highlightNearby(p.lat,p.lon,0.005);
+    if(typeof syncSearchX==='function')syncSearchX();
+    stateMsg(searchMsgEl,'ok','Showing '+p.label+'. '+(n?n+' tracked hotspot'+(n>1?'s':'')+' nearby, outlined on the map.':'No tracked hotspots nearby.'));
+}
 function doSearch(query){
     if(!query) return;
-    clearSearch();
+    clearSearch();hidePick();
     const seq=++searchSeq;
     stateMsg(searchMsgEl,'','Searching…');
-    const lower=query.toLowerCase();
-    const kw=["denver", "aurora", "lakewood", "arvada", "westminster", "thornton", "wheat ridge", "englewood", "littleton", "golden", "commerce city", "broomfield"];
-    if(!kw.some(k=>lower.includes(k))){
-        query+=' Denver CO';
-    }
-    fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(query)+'&viewbox='+searchViewbox+'&bounded=1&limit=1')
-    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
+    geocodeAll(query).then(places=>{
         if(seq!==searchSeq)return;
-        if(!data.length){stateMsg(searchMsgEl,'warn','No match found in this area. Try adding a cross street or the city name.');return}
-        const lat=parseFloat(data[0].lat),lng=parseFloat(data[0].lon);
-        const parts=data[0].display_name.split(',').map(t=>t.trim());
-        const addr=/^[0-9-]+$/.test(parts[0])&&parts[1]?parts[0]+' '+parts[1]:parts[0];
-        map.flyTo([lat,lng],15,{duration:1});
-        searchMarker=L.marker([lat,lng],{keyboard:false,interactive:false,zIndexOffset:2000,
-            icon:L.divIcon({html:'<div class="pin-marker"></div>',className:'',iconSize:[20,20],iconAnchor:[10,10]})
-        }).addTo(map);
-        const n=highlightNearby(lat,lng,0.005);
-        if(typeof syncSearchX==='function')syncSearchX();
-        stateMsg(searchMsgEl,'ok','Found '+addr+'. '+(n?n+' tracked hotspot'+(n>1?'s':'')+' nearby, outlined on the map.':'No tracked hotspots nearby.'));
-    }).catch(()=>{stateMsg(searchMsgEl,'warn','Address search is unavailable right now. Please try again in a minute.')});
+        if(!places.length){stateMsg(searchMsgEl,'warn','No match found in this area. Try adding a cross street or the city name.');return}
+        if(places.length===1){showPlace(places[0]);return}
+        stateMsg(searchMsgEl,'',places.length+' places match. Pick the one you meant.');
+        geoPick(pickEl,places,p=>{if(seq===searchSeq)showPlace(p)});
+    }).catch(()=>{if(seq===searchSeq)stateMsg(searchMsgEl,'warn','Address search is unavailable right now. Please try again in a minute.')});
 }
 function highlightNearby(lat,lng,threshold){
     nearbyHighlights.clearLayers();
@@ -1655,16 +1787,58 @@ function highlightNearby(lat,lng,threshold){
 }
 
 // === COMMUTE ROUTING (OSRM) ===
+// The count comes from the route as drawn: a hotspot is on the route when its distance to the nearest
+// segment of the line is 402 m (1/4 mile) or less. No sampling of points, no degrees, nothing that depends
+// on the screen, the zoom or the device. Every counted hotspot gets a ring and a row in the list under the map.
 const lgCommute=document.getElementById('lgCommute');
-
-async function geocode(q){
-    const lower=q.toLowerCase();
-    const gkw=["denver", "aurora", "lakewood", "arvada", "westminster", "thornton", "wheat ridge", "englewood", "littleton", "golden", "commerce city", "broomfield"];
-    if(!gkw.some(k=>lower.includes(k))) q+=' Denver CO';
-    const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(q)+'&viewbox='+searchViewbox+'&bounded=1&limit=1');
-    const d=await r.json();
-    if(!d.length) return null;
-    return [parseFloat(d[0].lat),parseFloat(d[0].lon)];
+const routeListEl=document.getElementById('commuteList');
+const QUARTER_MILE_M=402.336;
+function routeDistM(lat,lon,co){
+    const rad=Math.PI/180,R=6371008.8,kx=Math.cos(lat*rad)*R*rad,ky=R*rad;let best=Infinity;
+    if(co.length===1){const x=(co[0][1]-lon)*kx,y=(co[0][0]-lat)*ky;return Math.sqrt(x*x+y*y)}
+    for(let i=0;i<co.length-1;i++){
+        const ax=(co[i][1]-lon)*kx,ay=(co[i][0]-lat)*ky,bx=(co[i+1][1]-lon)*kx,by=(co[i+1][0]-lat)*ky;
+        const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;
+        const t=l2?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l2)):0;
+        const x=ax+t*dx,y=ay+t*dy,d=Math.sqrt(x*x+y*y);if(d<best)best=d;
+    }
+    return best;
+}
+const spotCrashes=s=>ST.year==='all'?s.count:((s.by_year&&s.by_year[ST.year])||0);
+// A row in the list opens that hotspot's details (a popup on desktop, the panel under the map on phones)
+function focusSpot(s){
+    const rank=lastRanked.findIndex(x=>x.lat===s.lat&&x.lon===s.lon);
+    const isTop=rank>=0&&rank<10&&ST.show==='all';
+    map.setView([s.lat,s.lon],Math.max(map.getZoom(),14),{animate:false});
+    const pos=L.latLng(s.lat,s.lon);
+    openSpot(s,spotHTML({...s,crashes:spotCrashes(s)},isTop,rank+1,ST.year),{getLatLng:()=>pos,getRadius:()=>8},isTop,false);
+}
+function renderRouteList(items,yrLabel){
+    routeListEl.innerHTML='';
+    if(!items.length){routeListEl.hidden=true;return}
+    const head=document.createElement('div');head.className='rl-head';
+    head.textContent=fmtN(items.length)+' hotspot'+(items.length!==1?'s':'')+' within ¼ mile of your route, '+yrLabel;
+    const ul=document.createElement('ul');ul.className='rl-rows';
+    items.forEach((it,i)=>{
+        const li=document.createElement('li');if(i>=2)li.hidden=true;
+        const b=document.createElement('button');b.type='button';b.className='rl-row';
+        b.innerHTML='<span class="rl-name"><span></span><small></small></span><span class="rl-num"></span>';
+        b.querySelector('.rl-name>span').textContent=it.s.name;b.querySelector('small').textContent=it.s.city;
+        b.querySelector('.rl-num').textContent=fmtN(it.c);
+        b.setAttribute('aria-label',it.s.name+', '+it.s.city+': '+fmtN(it.c)+' crashes. Show on the map.');
+        b.addEventListener('click',()=>focusSpot(it.s));
+        li.appendChild(b);ul.appendChild(li);
+    });
+    routeListEl.append(head,ul);
+    if(items.length>2){
+        const more=document.createElement('button');more.type='button';more.className='btn-secondary rl-more';more.setAttribute('aria-expanded','false');
+        const lbl=()=>more.getAttribute('aria-expanded')==='true'?'Show the first 2':'See all '+fmtN(items.length)+' hotspots on this route';
+        more.textContent=lbl();
+        more.addEventListener('click',()=>{const open=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',String(open));
+            [...ul.children].forEach((li,i)=>{if(i>=2)li.hidden=!open});more.textContent=lbl()});
+        routeListEl.appendChild(more);
+    }
+    routeListEl.hidden=false;
 }
 
 async function doCommute(){
@@ -1675,11 +1849,12 @@ async function doCommute(){
     const msg=(k,t)=>{stateMsg(result,k,t);result.classList.toggle('show',!!t)};
     msg('','Finding route…');
     try{
-        const[fromPt,toPt]=await Promise.all([geocode(fromQ),geocode(toQ)]);
-        if(!fromPt||!toPt){msg('warn','Could not find one or both addresses. Try adding "Denver CO" or a cross street.');return}
+        // One geocoder request at a time (Nominatim's usage policy)
+        const fromP=(await geocodeAll(fromQ))[0],toP=(await geocodeAll(toQ))[0];
+        if(!fromP||!toP){msg('warn','Could not find one or both addresses. Try adding "Denver CO" or a cross street.');return}
         clearCommute(true);
         msg('','Finding route…');
-        const url='https://router.project-osrm.org/route/v1/driving/'+fromPt[1]+','+fromPt[0]+';'+toPt[1]+','+toPt[0]+'?overview=full&geometries=geojson';
+        const url='https://router.project-osrm.org/route/v1/driving/'+fromP.lon+','+fromP.lat+';'+toP.lon+','+toP.lat+'?overview=full&geometries=geojson';
         const rr=await fetch(url);
         const rd=await rr.json();
         if(!rd.routes||!rd.routes.length){msg('warn','Could not find a driving route between those addresses.');return}
@@ -1687,25 +1862,19 @@ async function doCommute(){
         // The commute route is white, 3 px, dashed
         commuteRoute=L.polyline(coords,{color:'#ffffff',weight:3,opacity:1,dashArray:'6,6',interactive:false}).addTo(map);
         const pinIcon=(label)=>L.divIcon({html:'<div class="pin-marker ab">'+label+'</div>',className:'',iconSize:[26,26],iconAnchor:[13,13]});
-        L.marker(fromPt,{icon:pinIcon('A'),keyboard:false,interactive:false}).addTo(commuteMarkers);
-        L.marker(toPt,{icon:pinIcon('B'),keyboard:false,interactive:false}).addTo(commuteMarkers);
-        const nearRoute=[];
-        spots.forEach(s=>{
-            const crashes=ST.year==='all'?s.count:((s.by_year&&s.by_year[ST.year])||0);
-            if(!crashes) return;
-            for(let i=0;i<coords.length;i+=3){
-                const d=Math.sqrt(Math.pow(s.lat-coords[i][0],2)+Math.pow(s.lon-coords[i][1],2));
-                if(d<0.004){nearRoute.push(s);break}
-            }
-        });
-        nearRoute.forEach(s=>{
-            L.circleMarker([s.lat,s.lon],{radius:20,fill:false,color:'rgba(255,255,255,0.7)',weight:4,opacity:1,interactive:false}).addTo(commuteMarkers);
-            L.circleMarker([s.lat,s.lon],{radius:20,fill:false,color:chartColor('count'),weight:2,opacity:1,dashArray:'6,4',interactive:false}).addTo(commuteMarkers);
+        L.marker([fromP.lat,fromP.lon],{icon:pinIcon('A'),keyboard:false,interactive:false}).addTo(commuteMarkers);
+        L.marker([toP.lat,toP.lon],{icon:pinIcon('B'),keyboard:false,interactive:false}).addTo(commuteMarkers);
+        const near=spots.map(s=>({s,c:spotCrashes(s)})).filter(it=>it.c>0&&routeDistM(it.s.lat,it.s.lon,coords)<=QUARTER_MILE_M)
+            .sort((a,b)=>b.c-a.c||a.s.name.localeCompare(b.s.name));
+        near.forEach(it=>{
+            L.circleMarker([it.s.lat,it.s.lon],{radius:20,fill:false,color:'rgba(255,255,255,0.7)',weight:4,opacity:1,interactive:false}).addTo(commuteMarkers);
+            L.circleMarker([it.s.lat,it.s.lon],{radius:20,fill:false,color:chartColor('count'),weight:2,opacity:1,dashArray:'6,4',interactive:false}).addTo(commuteMarkers);
         });
         if(lgCommute)lgCommute.hidden=false;
-        const totalCrashes=nearRoute.reduce((sum,s)=>sum+(ST.year==='all'?s.count:((s.by_year&&s.by_year[ST.year])||0)),0);
+        const totalCrashes=near.reduce((sum,it)=>sum+it.c,0);
         const yrLabel=ST.year==='all'?yrRange:ST.year;
-        msg('ok','Found '+nearRoute.length+' hotspot'+(nearRoute.length!==1?'s':'')+' with '+fmtN(totalCrashes)+' total crashes ('+yrLabel+') within ¼ mile of your commute.');
+        msg('ok','From '+fromP.label+' to '+toP.label+': '+near.length+' hotspot'+(near.length!==1?'s':'')+' with '+fmtN(totalCrashes)+' total crashes ('+yrLabel+') within ¼ mile of the route.');
+        renderRouteList(near,yrLabel);
         map.fitBounds(commuteRoute.getBounds(),{padding:[40,40]});
     }catch(err){
         msg('warn','Error finding route. Try more specific addresses.');
@@ -1716,6 +1885,7 @@ function clearCommute(keepPanel){
     if(commuteRoute){map.removeLayer(commuteRoute);commuteRoute=null}
     commuteMarkers.clearLayers();
     if(lgCommute)lgCommute.hidden=true;
+    routeListEl.hidden=true;routeListEl.innerHTML='';
     const result=document.getElementById('commuteResult');
     stateMsg(result,'','');result.classList.remove('show');
     if(!keepPanel){
@@ -1730,9 +1900,6 @@ return {render,search:doSearch,commute:doCommute,clearCommute,resetSearch,hasPin
 function initLookup(D,grid){
 const years=["2023", "2024", "2025"];
 const spots=D.spots;
-const searchViewbox='-105.20,39.55,-104.70,39.95';
-const searchAppend='Denver CO';
-const searchKw=["denver", "aurora", "lakewood", "arvada", "westminster", "thornton", "wheat ridge", "englewood", "littleton", "golden", "commerce city", "broomfield"];
 const totalCrashesAllYears=151463;
 const gridCellCount=grid.length;
 const gridTotal=grid.reduce(function(a,g){return a+g[2]},0);
@@ -1762,37 +1929,23 @@ function triggerLookup(){
 
 
 const errorDiv=document.getElementById('lookupError');
+const pickBox=document.getElementById('lookupPick');
 function doLookup(query){
     if(!query)return;
-    lookupBtn.textContent='...';
-    const lower=query.toLowerCase();
-    if(!searchKw.some(function(k){return lower.includes(k)})){
-        query+=' '+searchAppend;
-    }
-    fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&q='+encodeURIComponent(query)+'&viewbox='+searchViewbox+'&bounded=1&limit=1')
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(data){
+    lookupBtn.textContent='...';pickBox.hidden=true;pickBox.innerHTML='';
+    geocodeAll(query).then(function(places){
         lookupBtn.textContent='Search';
         if(errorDiv)errorDiv.style.display='none';
-        if(!data.length){showState('notfound');return;}
-        const lat=parseFloat(data[0].lat),lon=parseFloat(data[0].lon);
-        const addr=fmtAddr(data[0]);
-        lastLat=lat;lastLon=lon;lastAddr=addr;
-        showReport(lat,lon,addr);
+        if(!places.length){showState('notfound');return;}
+        const go=function(p){lastLat=p.lat;lastLon=p.lon;lastAddr=p.label;showReport(p.lat,p.lon,p.label)};
+        if(places.length===1){go(places[0]);return}
+        showState('none');geoPick(pickBox,places,go);
     }).catch(function(){
         lookupBtn.textContent='Search';
         showState('error');
     });
 }
 
-// "1701 Wynkoop St (Union Station)": number and street first, street types abbreviated, the place's name in brackets
-const ABBR={Street:'St',Avenue:'Ave',Boulevard:'Blvd',Road:'Rd',Drive:'Dr',Parkway:'Pkwy',Highway:'Hwy',Expressway:'Expy',Place:'Pl',Court:'Ct',Lane:'Ln',Terrace:'Ter',Circle:'Cir'};
-function fmtAddr(d){
-    const a=d.address||{},road=a.road||a.pedestrian||a.footway||a.cycleway||'';
-    const st=road?((a.house_number?a.house_number+' ':'')+road.split(' ').map((w,i)=>i&&ABBR[w]?ABBR[w]:w).join(' ')):'';
-    const nm=d.name&&d.name!==road&&d.name!==a.house_number?d.name:'';
-    if(!st)return nm||d.display_name.split(',')[0];
-    return nm?st+' ('+nm+')':st;
-}
 function showState(which){resultDiv.style.display=which==='result'?'block':'none';emptyDiv.style.display=which==='empty'?'block':'none';
     notFoundDiv.style.display=which==='notfound'?'block':'none';if(errorDiv)errorDiv.style.display=which==='error'?'block':'none'}
 function setRadius(v){radiusBtns.forEach(function(x){x.classList.toggle('active-blue',parseFloat(x.dataset.radius)===v)});lkRadius=v}
@@ -1964,6 +2117,17 @@ return {trigger:triggerLookup,rerender:()=>{if(lastLat!==null)showReport(lastLat
     const menuLinks=[...document.querySelectorAll('#secMenuPop a')];
     const secLabel=document.getElementById('secMenuLabel'),secBtn=document.getElementById('secMenuBtn');
     const sections=navLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    // Phones: section 01's header is hidden (the short hero and the map card stand in for it), and every
+    // later section is a collapsed card that opens in place (mobile redesign, Nov 28, 2026)
+    const phoneQ=window.matchMedia('(max-width:768px)');
+    const anchorEl=id=>{const t=document.getElementById(id);if(t&&id==='sec-01'&&t.offsetParent===null)return document.querySelector('.m-hero')||t;return t};
+    function setSec(sec,open){
+        sec.classList.toggle('open',open);const b=sec.querySelector(':scope>.sec-toggle');if(b)b.setAttribute('aria-expanded',String(open));
+        // Charts and the comparison table measure themselves on resize; tell them the section now has a size
+        if(open)requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+    }
+    window.openSection=function(el){const sec=el&&el.closest&&el.closest('.sec');if(sec&&!sec.classList.contains('open'))setSec(sec,true)};
+    document.querySelectorAll('.sec-toggle').forEach(b=>b.addEventListener('click',()=>{const sec=b.closest('.sec');setSec(sec,!sec.classList.contains('open'))}));
     const KEYS={};navLinks.forEach(a=>{KEYS[a.dataset.key]=a.getAttribute('href').slice(1)});
     const ALIAS={top10:'top-10',intersections:'top-10',regions:'overview',yoy:'year-over-year',trends:'year-over-year',
         hr:'hit-and-run',ped:'pedestrians','ped-bike':'pedestrians',cyclists:'pedestrians',vz:'vision-zero',street:'lookup'};
@@ -1975,7 +2139,8 @@ return {trigger:triggerLookup,rerender:()=>{if(lastLat!==null)showReport(lastLat
     function mark(){
         // A section is current once its label is in the top fifth of the screen under the frame
         const lim=frameH()+Math.max(24,Math.round(innerHeight*.2));let id='';
-        for(let i=sections.length-1;i>=0;i--){if(sections[i].getBoundingClientRect().top<=lim){id=sections[i].id;break}}
+        // At the very top of the page no section is current (on phones the map sits right under the header)
+        if(scrollY>8)for(let i=sections.length-1;i>=0;i--){const a=anchorEl(sections[i].id);if(a&&a.getBoundingClientRect().top<=lim){id=sections[i].id;break}}
         // At the foot of the page the last section cannot reach the top: mark it once its title is on screen
         const last=sections[sections.length-1];
         if(last&&innerHeight+scrollY>=document.documentElement.scrollHeight-2&&last.getBoundingClientRect().top<innerHeight)id=last.id;
@@ -1994,7 +2159,8 @@ return {trigger:triggerLookup,rerender:()=>{if(lastLat!==null)showReport(lastLat
     window.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{mark();tick=false})},{passive:true});
     mark();
     function go(id,how,focus){
-        const t=document.getElementById(id);if(!t)return;
+        const t=anchorEl(id);if(!t)return;
+        if(phoneQ.matches)openSection(t);
         t.scrollIntoView({behavior:how,block:'start'});
         if(focus){const h=t.querySelector('h2')||t;h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
     }
@@ -2032,7 +2198,7 @@ return {trigger:triggerLookup,rerender:()=>{if(lastLat!==null)showReport(lastLat
     // page above it settled while the reader has not scrolled
     window.goSection=function(key,how){
         const id=sectionId(key);if(!id)return;go(id,how||'instant',false);const y=scrollY;
-        setTimeout(()=>{const t=document.getElementById(id);if(scrollY===y&&t&&Math.abs(t.getBoundingClientRect().top-frameH()-16)>4)go(id,'instant',false)},600);
+        setTimeout(()=>{const t=anchorEl(id);if(scrollY===y&&t&&Math.abs(t.getBoundingClientRect().top-frameH()-(phoneQ.matches?8:16))>4)go(id,'instant',false)},600);
     };
     window.currentSection=()=>{const a=navLinks.find(x=>x.getAttribute('href')==='#'+current);return a?a.dataset.key:''};
 })();
@@ -2045,7 +2211,7 @@ if(ST.section){ST.section=sectionKey(ST.section);_hold=!!ST.section}else _hold=f
 const dataP=new Promise((ok,no)=>setTimeout(()=>fetch(PAGE_DATA).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(ok,no),0));
 dataP.then(D=>{DATA=D;spots=D.spots;startPage(D);
   // A shared link opens on its section once the sections above it have their final height
-  if(ST.section)requestAnimationFrame(()=>{goSection(ST.section);setTimeout(()=>{_hold=false},700)});
+  if(_hold&&ST.section)requestAnimationFrame(()=>{goSection(ST.section);setTimeout(()=>{_hold=false},700)});
 }).catch(e=>{_hold=false;const le=document.getElementById('loadError');if(le)le.hidden=false;if(window.console)console.error(e)});
 // The map loads as it nears the screen
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();ensureMap().catch(mapFailed)}},{rootMargin:'300px 0px'});io.observe(document.getElementById('crashMap'))}

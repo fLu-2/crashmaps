@@ -37,7 +37,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 
 /* Frame (DESIGN_RULES.md, Layout and spacing): one 1136 px container; the same 56 px sticky header as the dashboards */
 .wrap{max-width:calc(1136px + 2 * var(--gutter));margin-left:auto;margin-right:auto;padding-left:var(--gutter);padding-right:var(--gutter);width:100%}
-.frame{position:sticky;top:0;z-index:1100;background:rgba(8,9,13,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.frame{position:sticky;top:0;z-index:1100;background:#08090d;box-shadow:0 6px 16px rgba(0,0,0,.55)}
 .site-hdr{height:56px;border-bottom:1px solid var(--border)}
 .hdr-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .wordmark{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0}
@@ -161,15 +161,30 @@ textarea.fld{padding:10px 14px;min-height:88px;resize:vertical;line-height:1.5}
 .city-arrow{position:absolute;top:18px;right:18px;color:var(--text-dim);transition:color var(--ease),transform var(--ease)}
 .city-row:hover .city-arrow,.city-row:focus-visible .city-arrow{color:#fff;transform:translateX(4px)}
 @media(max-width:1024px){.city-list{grid-template-columns:repeat(2,1fr)}}
+.city-filter,.city-more,.city-none{display:none}
+/* Phones (mobile redesign, Nov 28, 2026): a filter box, the first 8 cities in two columns (name, source and
+   years, deaths), then "Show all 21 cities". Typing in the filter searches all 21, hidden or not. */
 @media(max-width:768px){
-    .city-list{grid-template-columns:1fr;gap:0;background:var(--bg-card);border:var(--b-card);border-radius:var(--r-card);overflow:hidden}
-    .city-row{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:6px 16px;border:0;border-radius:0;border-top:1px solid var(--border)}
-    .city-row:first-child{border-top:0}
-    .city-row:hover{border-color:var(--border)}
-    .city-hdr{padding-right:0;min-width:0}
-    .city-name{font-size:15px}
+    .city-filter{display:flex;align-items:center;position:relative;margin-bottom:12px}
+    .city-filter .ico{position:absolute;left:14px;color:var(--text-dim);pointer-events:none}
+    #cityFilterQ{width:100%;min-height:var(--h-std);padding:0 14px 0 40px;background:var(--fill);border:var(--b-ctl);border-radius:var(--r-ctl);color:var(--text);font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:16px;transition:var(--t-color)}
+    #cityFilterQ::placeholder{color:var(--text-dim)}#cityFilterQ:focus{border-color:var(--accent)}
+    .city-list{grid-template-columns:1fr 1fr;gap:8px}
+    .city-row{min-height:56px;padding:10px 12px;gap:4px}
+    .city-row:hover{border-color:var(--c)}
+    .city-hdr{padding-right:0;min-width:0;align-items:flex-start;gap:8px}
+    .city-dot{margin-top:6px}
+    .city-name{font-size:15px;min-width:0}
+    .city-stats{padding-left:16px}
+    .city-name .yrs{white-space:nowrap}
     .city-stats .cs-cell:not(:nth-child(2)){display:none}
     .city-arrow{display:none}
+    .city-list:not(.all):not(.filtering) .city-row:nth-child(n+9){display:none}
+    .city-list.filtering .city-row.no-match{display:none}
+    .city-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:12px;background:transparent;border:var(--b-ctl);border-radius:var(--r-ctl);color:var(--text);font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:var(--t-color)}
+    .city-more:hover{background:var(--fill);border-color:var(--text-dim)}
+    .city-more[hidden]{display:none}
+    .city-none:not([hidden]){display:block;font-size:14px;color:var(--text-dim);margin-top:4px}
 }
 
 /* Overview map */
@@ -203,6 +218,18 @@ textarea.fld{padding:10px 14px;min-height:88px;resize:vertical;line-height:1.5}
 .map-hint{text-align:center;margin-top:8px;font-size:12px;color:var(--text-faint)}
 .map-hint kbd{background:var(--bg-card);border:1px solid var(--border);border-radius:3px;padding:.1em .35em;font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px}
 @media(max-width:768px){.map-container{height:260px}.map-size-key{padding:6px 8px}}
+/* The map's panes stay under the city search panel that opens above it */
+.map-container{isolation:isolate}
+/* Phones (mobile redesign, Nov 28, 2026): the US map moves under the hero search, with its size key and the
+   first two hero stats under it; a tap on a circle opens that city's dashboard */
+.m-map-slot{display:none}
+@media(max-width:768px){
+    .m-map-slot{display:block;margin-bottom:24px}
+    .m-map-cap{font-size:13px;color:var(--text-dim);line-height:1.5;margin-bottom:8px}
+    .m-map-slot .stat-bar{margin-top:16px}
+    .m-map-slot .stat-bar .sb-cell:nth-child(n+3){display:none}
+    .sec.moved{display:none}
+}
 
 /* Ranking */
 .rank-toggle{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
@@ -373,6 +400,7 @@ footer a:hover{color:var(--text)}
             </div>
             <div class="sr-only" id="finderStatus" aria-live="polite"></div>
         </div>
+        <div class="m-map-slot" id="mMapSlot"></div>
         <p class="hero-sub">Interactive, verifiable traffic crash dashboards built from <strong>public DOT data</strong>. No ads. No law firms. No affiliation. Just the numbers.</p>
         <div class="stat-bar">
             <div class="sb-cell"><div class="sb-val">2.25M</div><div class="sb-lbl">Crash records processed</div></div>
@@ -388,10 +416,11 @@ footer a:hover{color:var(--text)}
     <div class="sec-label">21 dashboards &middot; 3-year totals</div>
     <h2 class="sec-title">Pick a city</h2>
     <p class="sec-desc">Each dashboard maps one metro&rsquo;s crashes over its latest three years of agency records.</p>
+    <div class="city-filter"><label class="sr-only" for="cityFilterQ">Filter the cities</label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cityFilterQ" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Filter by city, town or county"></div>
     <!-- Alphabetical by display name -->
-    <div class="city-list">
+    <div class="city-list" id="cityList">
         <a href="austin/" class="city-row" style="--c:#0ea5e9">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Austin<small>Austin Open Data &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Austin<small>Austin Open Data &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">37,140</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">286</div><div class="cs-lbl">deaths</div></div>
@@ -400,7 +429,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="boston/" class="city-row" style="--c:#ec4899">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Boston<small>MassDOT &middot; 2022&ndash;2024</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Boston<small>MassDOT &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">55,049</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">123</div><div class="cs-lbl">deaths</div></div>
@@ -409,7 +438,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="chicago/" class="city-row" style="--c:#b07dff">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Chicago<small>Chicago Data Portal &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Chicago<small>Chicago Data Portal &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">331,034</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">366</div><div class="cs-lbl">deaths</div></div>
@@ -418,7 +447,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="colorado-springs/" class="city-row" style="--c:#d3ce28">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Colorado Springs Metro<small>CDOT &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Colorado Springs Metro<small>CDOT &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">29,983</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">233</div><div class="cs-lbl">deaths</div></div>
@@ -427,7 +456,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="dallas/" class="city-row" style="--c:#eab308">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Dallas<small>TxDOT CRIS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Dallas<small>TxDOT CRIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">159,284</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">953</div><div class="cs-lbl">deaths</div></div>
@@ -436,7 +465,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="denver/" class="city-row" style="--c:#ff4d4d">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Denver Metro<small>CDOT &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Denver Metro<small>CDOT &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">151,463</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">847</div><div class="cs-lbl">deaths</div></div>
@@ -445,7 +474,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="detroit/" class="city-row" style="--c:#f43f5e">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Detroit<small>Detroit Open Data &middot; 2022&ndash;2024</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Detroit<small>Detroit Open Data &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">70,731</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">354</div><div class="cs-lbl">deaths</div></div>
@@ -454,7 +483,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="fort-worth/" class="city-row" style="--c:#84cc16">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Fort Worth<small>TxDOT CRIS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Fort Worth<small>TxDOT CRIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">98,560</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">619</div><div class="cs-lbl">deaths</div></div>
@@ -463,7 +492,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="houston/" class="city-row" style="--c:#14b8a6">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Houston Metro<small>TxDOT CRIS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Houston Metro<small>TxDOT CRIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">392,792</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">1,658</div><div class="cs-lbl">deaths</div></div>
@@ -472,7 +501,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="nyc/" class="city-row" style="--c:#ffb347">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">New York City<small>NYC Open Data &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">New York City<small>NYC Open Data &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">273,485</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">777</div><div class="cs-lbl">deaths</div></div>
@@ -481,7 +510,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="oakland/" class="city-row" style="--c:#a78bfa">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Oakland Metro<small>CHP CCRS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Oakland Metro<small>CHP CCRS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">58,375</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">314</div><div class="cs-lbl">deaths</div></div>
@@ -490,7 +519,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="philadelphia/" class="city-row" style="--c:#06b6d4">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Philadelphia<small>PennDOT &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Philadelphia<small>PennDOT &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">18,062</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">330</div><div class="cs-lbl">deaths</div></div>
@@ -499,7 +528,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="riverside/" class="city-row" style="--c:#f87171">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Riverside Metro<small>CHP CCRS &middot; 2022&ndash;2024</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Riverside Metro<small>CHP CCRS &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">82,153</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">952</div><div class="cs-lbl">deaths</div></div>
@@ -508,7 +537,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="sacramento/" class="city-row" style="--c:#fbbf24">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Sacramento<small>CHP CCRS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Sacramento<small>CHP CCRS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">61,184</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">521</div><div class="cs-lbl">deaths</div></div>
@@ -517,7 +546,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="san-antonio/" class="city-row" style="--c:#f97316">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Antonio<small>TxDOT CRIS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Antonio<small>TxDOT CRIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">177,467</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">636</div><div class="cs-lbl">deaths</div></div>
@@ -526,7 +555,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="san-diego/" class="city-row" style="--c:#3b82f6">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Diego<small>CHP CCRS &middot; 2022&ndash;2024</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Diego<small>CHP CCRS &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">45,603</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">572</div><div class="cs-lbl">deaths</div></div>
@@ -535,7 +564,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="sf/" class="city-row" style="--c:#14b8a6">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Francisco<small>CHP CCRS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Francisco<small>CHP CCRS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">18,401</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">121</div><div class="cs-lbl">deaths</div></div>
@@ -544,7 +573,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="san-jose/" class="city-row" style="--c:#d946ef">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Jose Metro<small>CHP CCRS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Jose Metro<small>CHP CCRS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">42,652</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">307</div><div class="cs-lbl">deaths</div></div>
@@ -553,7 +582,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="seattle/" class="city-row" style="--c:#818cf8">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Seattle<small>SDOT &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Seattle<small>SDOT &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">19,599</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">87</div><div class="cs-lbl">deaths</div></div>
@@ -562,7 +591,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="salt-lake-city/" class="city-row" style="--c:#67e8f9">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Wasatch Front<small>UDOT &middot; 2022&ndash;2024</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Wasatch Front<small>UDOT &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">69,039</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">231</div><div class="cs-lbl">deaths</div></div>
@@ -571,7 +600,7 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="dc/" class="city-row" style="--c:#10b981">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Washington DC<small>DCGIS &middot; 2023&ndash;2025</small></div></div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Washington DC<small>DCGIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
             <div class="city-stats">
                 <div class="cs-cell"><div class="cs-val">59,210</div><div class="cs-lbl">crashes</div></div>
                 <div class="cs-cell"><div class="cs-val">121</div><div class="cs-lbl">deaths</div></div>
@@ -580,6 +609,8 @@ footer a:hover{color:var(--text)}
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
     </div>
+    <p class="city-none" id="cityNone" role="status" hidden></p>
+    <button type="button" class="city-more" id="cityMore" aria-expanded="false" aria-controls="cityList">Show all 21 cities</button>
 </section>
 
 <section class="sec wrap" id="map">
@@ -823,6 +854,8 @@ var PLACES={"metros":[{"slug":"austin","name":"Austin","state":"TX","color":"#0e
         if(!r.length&&mm&&STATES[mm[2]]){st=mm[2];r=run(mm[1])}
         return r;
     }
+    // The city list's filter box (phones) uses the same matching: metros, towns, counties, aliases
+    window.cmFind=function(raw){var seen={};return search(raw).map(function(e){return M[e.m].slug}).filter(function(x){return seen[x]?0:(seen[x]=1)})};
     function lines(e){
         var m=M[e.m],dash=m.name+' dashboard',tail=' &middot; '+esc(m.src)+' '+m.years;
         var also=e.a?' ('+e.a+')':'';
@@ -912,6 +945,28 @@ var PLACES={"metros":[{"slug":"austin","name":"Austin","state":"TX","color":"#0e
 })();
 </script>
 <script>
+/* City list on phones: the first 8 cities, "Show all 21 cities", and a filter box that searches all 21 */
+(function(){
+    var list=document.getElementById('cityList'),q=document.getElementById('cityFilterQ'),more=document.getElementById('cityMore'),none=document.getElementById('cityNone');
+    if(!list||!q||!more)return;
+    var rows=[].slice.call(list.querySelectorAll('.city-row'));
+    var allText=more.textContent;
+    more.addEventListener('click',function(){
+        var open=!list.classList.contains('all');list.classList.toggle('all',open);
+        more.setAttribute('aria-expanded',String(open));more.textContent=open?'Show fewer cities':allText;
+        if(!open)list.scrollIntoView({block:'nearest'});
+    });
+    q.addEventListener('input',function(){
+        var raw=q.value.trim();
+        if(!raw){list.classList.remove('filtering');rows.forEach(function(r){r.classList.remove('no-match')});more.hidden=false;none.hidden=true;return}
+        var hit=window.cmFind?window.cmFind(raw):[];
+        rows.forEach(function(r){r.classList.toggle('no-match',hit.indexOf(r.getAttribute('href').replace(/\/$/,''))<0)});
+        list.classList.add('filtering');more.hidden=true;
+        none.hidden=!!hit.length;none.textContent=hit.length?'':'No dashboard for '+raw+' yet. The search at the top of the page can send a request.';
+    });
+})();
+</script>
+<script>
 /* Trend rows: each opens a panel under it with the counts behind its bar */
 (function(){
     var rows=document.querySelectorAll('.trend-row[data-tip]');
@@ -940,6 +995,22 @@ var PLACES={"metros":[{"slug":"austin","name":"Austin","state":"TX","color":"#0e
 })();
 </script>
 
+<script>
+/* Phones (mobile redesign, Nov 28, 2026): the US map card, its size key and the first two hero stats sit
+   under the hero search, so the map is on the first screen. The nodes move (reading order follows the screen). */
+(function(){
+    var mq=window.matchMedia('(max-width:768px)'),slot=document.getElementById('mMapSlot'),sec=document.getElementById('map');
+    var box=sec.querySelector('.map-container'),hint=document.getElementById('mapZoomHint'),stats=document.querySelector('.hero .stat-bar');
+    var statsHome=stats.parentNode,statsNext=stats.nextSibling;
+    var cap=document.createElement('p');cap.className='m-map-cap';cap.textContent='Deaths per 100,000 residents, each metro’s latest year. Tap a circle to open that city.';
+    function place(){
+        if(mq.matches){slot.append(cap,box,hint,stats);sec.classList.add('moved');sec.id='map-sec';slot.id='map'}
+        else{sec.append(box,hint);statsHome.insertBefore(stats,statsNext);cap.remove();sec.classList.remove('moved');slot.id='mMapSlot';sec.id='map'}
+        var key=document.querySelector('.map-size-key.below');if(key&&mq.matches)box.after(key);
+    }
+    place();mq.addEventListener('change',place);
+})();
+</script>
 <script>
 /* The map loads as the reader nears it (DESIGN_RULES.md, craft standard 9): Leaflet is fetched
    only when the map section is within 800 px of the screen, so it never blocks the first paint. */
@@ -1004,6 +1075,8 @@ function initMap(){
             icon:L.divIcon({className:'',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],
                 html:'<div class="metro-dot" style="width:'+sz+'px;height:'+sz+'px"></div>'})
         });
+        // Phones: a tap opens that city's dashboard (its figures are in the ranking below). Desktop: a popup with the figures and a link
+        if(window.matchMedia('(max-width:768px)').matches){marker.on('click',function(){location.href=m.href});marker.addTo(map);return}
         marker.bindPopup('<div class="map-popup"><div class="map-popup-name">'+m.name+'</div><div class="map-popup-src">'+m.src+'</div><div class="mp-head"><span class="mp-num">'+rateTxt+'</span><span class="mp-unit">deaths per 100K residents</span></div><div class="mp-years">'+m.year+'</div><div class="map-popup-stats"><div class="map-popup-stat"><div class="mp-val">'+fmt(m.fatal)+'</div><div class="mp-lbl">people killed</div></div><div class="map-popup-stat"><div class="mp-val">'+fmt(m.crashes)+'</div><div class="mp-lbl">total crashes</div></div><div class="map-popup-stat"><div class="mp-val">'+fmt(m.ped)+'</div><div class="mp-lbl">pedestrian</div></div><div class="map-popup-stat"><div class="mp-val">'+fmt(m.cyclist)+'</div><div class="mp-lbl">cyclist</div></div></div><a href="'+m.href+'" class="map-popup-link">Open dashboard &rarr;</a></div>',{closeButton:false,className:'dark-popup',maxWidth:260});
         marker.addTo(map);
     });
