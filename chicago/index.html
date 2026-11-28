@@ -636,8 +636,10 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 // Phones: the map fills the rest of the first screen under the short hero and the search row (min 300 px).
 // Set before the first paint, from the map's own position, so nothing jumps when the tiles arrive.
 (function(){const mq=window.matchMedia('(max-width:768px)'),el=document.getElementById('crashMap');
-  function fit(){if(!mq.matches){el.style.height='';return}const top=el.getBoundingClientRect().top+scrollY;el.style.height=Math.max(300,Math.round(innerHeight-top-8))+'px'}
-  fit();mq.addEventListener('change',fit);
+  function fit(){if(!mq.matches){el.style.height='';return}const top=el.getBoundingClientRect().top+scrollY,h=Math.max(300,Math.round(innerHeight-top-8))+'px';
+    if(el.style.height!==h){el.style.height=h;window.dispatchEvent(new Event('resize'))}}
+  // Again once the web fonts are in: the title and chips can reflow by a line when they swap in
+  fit();mq.addEventListener('change',fit);if(document.fonts)document.fonts.ready.then(fit);
   // Copy link sits beside the phone title (the map card header is hidden on phones)
   const cb=document.getElementById('copyLink'),slot=document.getElementById('copySlot'),home=cb&&cb.parentNode,anchor=cb&&cb.nextSibling;
   function place(){if(!cb)return;if(mq.matches)slot.appendChild(cb);else home.insertBefore(cb,anchor)}
