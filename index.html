@@ -147,8 +147,13 @@ textarea.fld{padding:10px 14px;min-height:88px;resize:vertical;line-height:1.5}
 @media(max-width:768px){.stat-bar{grid-template-columns:repeat(2,1fr)}.stat-bar .sb-val{font-size:20px}.stat-bar .sb-cell{padding:12px 16px}}
 
 /* City cards */
-.city-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.city-row{--c:#8b90a8;display:flex;flex-direction:column;gap:10px;padding:16px 20px;background:var(--bg-card);border:var(--b-card);border-radius:var(--r-card);transition:var(--t-color);color:inherit;position:relative}
+.city-list{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:12px}
+/* Cards are all one size (Nov 28): name, agency, then "N deaths · years" pinned to the bottom; every row as tall as its tallest card */
+.city-row{--c:#8b90a8;display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:var(--bg-card);border:var(--b-card);border-radius:var(--r-card);transition:var(--t-color);color:inherit;position:relative;min-width:0}
+.city-src{font-size:13px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:18px}
+.city-foot{margin-top:auto;padding-top:6px;padding-left:18px;font-size:13px;color:var(--text-dim);white-space:nowrap}
+.city-foot .cs-val{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:13px;font-weight:500;color:var(--text)}
+.city-foot .yrs{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px}
 .city-row:hover{background:#141725;border-color:var(--c)}
 .city-hdr{display:flex;align-items:center;gap:10px;padding-right:24px}
 .city-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--c)}
@@ -170,14 +175,12 @@ textarea.fld{padding:10px 14px;min-height:88px;resize:vertical;line-height:1.5}
     #cityFilterQ{width:100%;min-height:var(--h-std);padding:0 14px 0 40px;background:var(--fill);border:var(--b-ctl);border-radius:var(--r-ctl);color:var(--text);font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:16px;transition:var(--t-color)}
     #cityFilterQ::placeholder{color:var(--text-dim)}#cityFilterQ:focus{border-color:var(--accent)}
     .city-list{grid-template-columns:1fr 1fr;gap:8px}
-    .city-row{min-height:56px;padding:10px 12px;gap:4px}
+    .city-row{min-height:56px;padding:10px 12px;gap:2px}
     .city-row:hover{border-color:var(--c)}
     .city-hdr{padding-right:0;min-width:0;align-items:flex-start;gap:8px}
     .city-dot{margin-top:6px}
     .city-name{font-size:15px;min-width:0}
-    .city-stats{padding-left:16px}
-    .city-name .yrs{white-space:nowrap}
-    .city-stats .cs-cell:not(:nth-child(2)){display:none}
+    .city-src,.city-foot{padding-left:16px}
     .city-arrow{display:none}
     .city-list:not(.all):not(.filtering) .city-row:nth-child(n+9){display:none}
     .city-list.filtering .city-row.no-match{display:none}
@@ -420,192 +423,129 @@ footer a:hover{color:var(--text)}
     <!-- Alphabetical by display name -->
     <div class="city-list" id="cityList">
         <a href="austin/" class="city-row" style="--c:#0ea5e9">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Austin<small>Austin Open Data &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">37,140</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">286</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">961</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Austin</div></div>
+            <div class="city-src">Austin Open Data</div>
+            <div class="city-foot"><span class="cs-val">286</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="boston/" class="city-row" style="--c:#ec4899">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Boston<small>MassDOT &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">55,049</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">123</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">1,673</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Boston</div></div>
+            <div class="city-src">MassDOT</div>
+            <div class="city-foot"><span class="cs-val">123</span> deaths &middot; <span class="yrs">2022&ndash;24</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="chicago/" class="city-row" style="--c:#b07dff">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Chicago<small>Chicago Data Portal &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">331,034</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">366</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">8,734</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Chicago</div></div>
+            <div class="city-src">Chicago Data Portal</div>
+            <div class="city-foot"><span class="cs-val">366</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="colorado-springs/" class="city-row" style="--c:#d3ce28">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Colorado Springs Metro<small>CDOT &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">29,983</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">233</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">427</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Colorado Springs Metro</div></div>
+            <div class="city-src">CDOT</div>
+            <div class="city-foot"><span class="cs-val">233</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="dallas/" class="city-row" style="--c:#eab308">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Dallas<small>TxDOT CRIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">159,284</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">953</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">3,021</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Dallas</div></div>
+            <div class="city-src">TxDOT CRIS</div>
+            <div class="city-foot"><span class="cs-val">953</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="denver/" class="city-row" style="--c:#ff4d4d">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Denver Metro<small>CDOT &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">151,463</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">847</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">2,491</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Denver Metro</div></div>
+            <div class="city-src">CDOT</div>
+            <div class="city-foot"><span class="cs-val">847</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="detroit/" class="city-row" style="--c:#f43f5e">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Detroit<small>Detroit Open Data &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">70,731</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">354</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">1,230</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Detroit</div></div>
+            <div class="city-src">Detroit Open Data</div>
+            <div class="city-foot"><span class="cs-val">354</span> deaths &middot; <span class="yrs">2022&ndash;24</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="fort-worth/" class="city-row" style="--c:#84cc16">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Fort Worth<small>TxDOT CRIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">98,560</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">619</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">1,684</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Fort Worth</div></div>
+            <div class="city-src">TxDOT CRIS</div>
+            <div class="city-foot"><span class="cs-val">619</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="houston/" class="city-row" style="--c:#14b8a6">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Houston Metro<small>TxDOT CRIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">392,792</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">1,658</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">6,144</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Houston Metro</div></div>
+            <div class="city-src">TxDOT CRIS</div>
+            <div class="city-foot"><span class="cs-val">1,658</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="nyc/" class="city-row" style="--c:#ffb347">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">New York City<small>NYC Open Data &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">273,485</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">777</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">26,986</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">New York City</div></div>
+            <div class="city-src">NYC Open Data</div>
+            <div class="city-foot"><span class="cs-val">777</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="oakland/" class="city-row" style="--c:#a78bfa">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Oakland Metro<small>CHP CCRS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">58,375</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">314</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">2,157</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Oakland Metro</div></div>
+            <div class="city-src">CHP CCRS</div>
+            <div class="city-foot"><span class="cs-val">314</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="philadelphia/" class="city-row" style="--c:#06b6d4">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Philadelphia<small>PennDOT &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">18,062</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">330</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">2,864</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Philadelphia</div></div>
+            <div class="city-src">PennDOT</div>
+            <div class="city-foot"><span class="cs-val">330</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="riverside/" class="city-row" style="--c:#f87171">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Riverside Metro<small>CHP CCRS &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">82,153</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">952</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">2,122</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Riverside Metro</div></div>
+            <div class="city-src">CHP CCRS</div>
+            <div class="city-foot"><span class="cs-val">952</span> deaths &middot; <span class="yrs">2022&ndash;24</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="sacramento/" class="city-row" style="--c:#fbbf24">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Sacramento<small>CHP CCRS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">61,184</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">521</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">2,105</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Sacramento</div></div>
+            <div class="city-src">CHP CCRS</div>
+            <div class="city-foot"><span class="cs-val">521</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="san-antonio/" class="city-row" style="--c:#f97316">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Antonio<small>TxDOT CRIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">177,467</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">636</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">2,915</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Antonio</div></div>
+            <div class="city-src">TxDOT CRIS</div>
+            <div class="city-foot"><span class="cs-val">636</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="san-diego/" class="city-row" style="--c:#3b82f6">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Diego<small>CHP CCRS &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">45,603</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">572</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">2,768</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Diego</div></div>
+            <div class="city-src">CHP CCRS</div>
+            <div class="city-foot"><span class="cs-val">572</span> deaths &middot; <span class="yrs">2022&ndash;24</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="sf/" class="city-row" style="--c:#14b8a6">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Francisco<small>CHP CCRS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">18,401</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">121</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">1,995</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Francisco</div></div>
+            <div class="city-src">CHP CCRS</div>
+            <div class="city-foot"><span class="cs-val">121</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="san-jose/" class="city-row" style="--c:#d946ef">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Jose Metro<small>CHP CCRS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">42,652</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">307</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">1,784</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">San Jose Metro</div></div>
+            <div class="city-src">CHP CCRS</div>
+            <div class="city-foot"><span class="cs-val">307</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="seattle/" class="city-row" style="--c:#818cf8">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Seattle<small>SDOT &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">19,599</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">87</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">976</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Seattle</div></div>
+            <div class="city-src">SDOT</div>
+            <div class="city-foot"><span class="cs-val">87</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="salt-lake-city/" class="city-row" style="--c:#67e8f9">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Wasatch Front<small>UDOT &middot; <span class="yrs">2022&ndash;2024</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">69,039</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">231</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">1,328</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Wasatch Front</div></div>
+            <div class="city-src">UDOT</div>
+            <div class="city-foot"><span class="cs-val">231</span> deaths &middot; <span class="yrs">2022&ndash;24</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="dc/" class="city-row" style="--c:#10b981">
-            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Washington DC<small>DCGIS &middot; <span class="yrs">2023&ndash;2025</span></small></div></div>
-            <div class="city-stats">
-                <div class="cs-cell"><div class="cs-val">59,210</div><div class="cs-lbl">crashes</div></div>
-                <div class="cs-cell"><div class="cs-val">121</div><div class="cs-lbl">deaths</div></div>
-                <div class="cs-cell"><div class="cs-val">2,641</div><div class="cs-lbl">pedestrian</div></div>
-            </div>
+            <div class="city-hdr"><div class="city-dot"></div><div class="city-name">Washington DC</div></div>
+            <div class="city-src">DCGIS</div>
+            <div class="city-foot"><span class="cs-val">121</span> deaths &middot; <span class="yrs">2023&ndash;25</span></div>
             <svg class="city-arrow" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
     </div>
