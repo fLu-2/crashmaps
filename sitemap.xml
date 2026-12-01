@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://crashmaps.org/</loc></url>
   <url><loc>https://crashmaps.org/austin/</loc></url>
+  <url><loc>https://crashmaps.org/bend/</loc></url>
   <url><loc>https://crashmaps.org/boston/</loc></url>
   <url><loc>https://crashmaps.org/chicago/</loc></url>
   <url><loc>https://crashmaps.org/colorado-springs/</loc></url>
@@ -9,16 +10,20 @@
   <url><loc>https://crashmaps.org/dc/</loc></url>
   <url><loc>https://crashmaps.org/denver/</loc></url>
   <url><loc>https://crashmaps.org/detroit/</loc></url>
+  <url><loc>https://crashmaps.org/eugene/</loc></url>
   <url><loc>https://crashmaps.org/fort-worth/</loc></url>
   <url><loc>https://crashmaps.org/hampton-roads/</loc></url>
   <url><loc>https://crashmaps.org/houston/</loc></url>
+  <url><loc>https://crashmaps.org/medford/</loc></url>
   <url><loc>https://crashmaps.org/northern-virginia/</loc></url>
   <url><loc>https://crashmaps.org/nyc/</loc></url>
   <url><loc>https://crashmaps.org/oakland/</loc></url>
   <url><loc>https://crashmaps.org/philadelphia/</loc></url>
+  <url><loc>https://crashmaps.org/portland/</loc></url>
   <url><loc>https://crashmaps.org/richmond/</loc></url>
   <url><loc>https://crashmaps.org/riverside/</loc></url>
   <url><loc>https://crashmaps.org/sacramento/</loc></url>
+  <url><loc>https://crashmaps.org/salem/</loc></url>
   <url><loc>https://crashmaps.org/salt-lake-city/</loc></url>
   <url><loc>https://crashmaps.org/san-antonio/</loc></url>
   <url><loc>https://crashmaps.org/san-diego/</loc></url>
