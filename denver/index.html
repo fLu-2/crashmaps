@@ -36,6 +36,8 @@ body{font-family:'DM Sans','DM Sans Fallback',system-ui,sans-serif;background:va
 .hdr-right{display:flex;align-items:center;gap:8px;min-width:0}
 .hdr-link{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:14px;font-weight:500;color:var(--text-dim);text-decoration:none;padding:0 12px;min-height:var(--h-std);display:inline-flex;align-items:center;border-radius:var(--r-ctl);transition:var(--t-color);white-space:nowrap}
 .hdr-link:hover{color:var(--text);background:#151826}
+/* Support (Nov 30, 2026): text colour and a cup icon set it apart from the dim page links */
+.hdr-support{color:var(--text);gap:8px}
 .menu{position:relative;min-width:0}
 .hdr-btn{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:14px;font-weight:500;color:var(--text);background:transparent;border:var(--b-ctl);border-radius:var(--r-ctl);min-height:var(--h-std);padding:0 10px 0 12px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;max-width:100%;transition:var(--t-color)}
 .hdr-btn:hover{background:#151826;border-color:var(--text-dim)}
@@ -53,6 +55,25 @@ body{font-family:'DM Sans','DM Sans Fallback',system-ui,sans-serif;background:va
 .m-name{flex:1;white-space:nowrap}
 .m-state{color:var(--text-dim);font-weight:400;white-space:nowrap}
 .menu-all{display:none!important}
+.menu-support{display:none!important}
+.menu-pop a.menu-support{min-height:52px;border-top:1px solid var(--border);border-radius:0 0 var(--r-ctl) var(--r-ctl);margin-top:4px}
+.menu-support .ico{color:var(--text-dim)}
+.ms-text{display:flex;flex-direction:column;line-height:1.3}
+.ms-sub{font-size:12px;font-weight:400;color:var(--text-dim)}
+/* About (section after Methods): two columns on desktop, one on phones */
+.about-card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:var(--card);border:var(--b-card);border-radius:var(--r-card)}
+.about-main{padding:32px;display:flex;flex-direction:column;gap:16px;font-size:16px;line-height:1.65}
+.about-dim{color:var(--text-dim)}
+.about-help{padding:32px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
+.about-help h3{font-size:18px;font-weight:700;line-height:1.3}
+.about-help>p{font-size:15px;line-height:1.6;color:var(--text-dim)}
+.about-help .about-note{font-size:13px}
+main a.btn-coffee{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:var(--h-hero);padding:0 24px;border-radius:var(--r-ctl);background:var(--accent);color:#08090d;font-size:15px;font-weight:600;text-decoration:none;transition:var(--t-color)}
+main a.btn-coffee:hover{color:#08090d;background:color-mix(in srgb,var(--accent) 85%,#fff)}
+.about-ways{border-top:1px solid var(--border);padding-top:16px;margin-top:4px}
+.about-ways h4{font-size:13px;font-weight:500;color:var(--text-dim);margin-bottom:8px}
+.about-ways ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.share-status{margin-left:8px;font-size:13px;color:var(--ok)}
 .sec-menu{display:none}
 .sec-nav{height:44px;border-bottom:1px solid var(--border)}
 .sec-nav-inner{height:100%;display:flex;align-items:stretch;gap:2px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -287,6 +308,14 @@ main>.sec-hdr:first-child{margin-top:24px}
 .sec-menu .hdr-btn{width:124px;justify-content:space-between}
 .hdr-link{display:none}
 .menu-all{display:flex!important;border-bottom:1px solid var(--border);border-radius:var(--r-ctl) var(--r-ctl) 0 0;margin-bottom:4px}
+.menu-support{display:flex!important}
+.about-card{grid-template-columns:1fr}
+.about-main,.about-help{padding:16px}
+.about-main{font-size:15px}
+.about-help{border-left:0;border-top:1px solid var(--border)}
+main a.btn-coffee{align-self:stretch;justify-content:center}
+.about-ways ul{gap:0}
+.about-ways li a{display:inline-flex;align-items:center;min-height:var(--h-std)}
 .hdr-btn{min-height:var(--h-std)}
 .menu{position:static}
 .menu-pop{left:var(--gutter);right:var(--gutter);top:56px;min-width:0}
@@ -474,12 +503,13 @@ main>.sec{margin-top:8px;scroll-margin-top:calc(var(--frame-h) + 8px)}
     <div class="hdr-right">
         <div class="menu sec-menu" id="secMenu">
             <button type="button" class="hdr-btn" id="secMenuBtn" aria-expanded="false" aria-controls="secMenuPop" aria-label="Sections"><span class="hdr-btn-text" id="secMenuLabel">Sections</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="menu-pop" id="secMenuPop" hidden><nav aria-label="Sections"><ul><li><a href="#sec-01" data-key="map">Map</a></li><li><a href="#sec-02" data-key="lookup">Lookup</a></li><li><a href="#sec-03" data-key="top-10">Top 10</a></li><li><a href="#sec-04" data-key="overview">Overview</a></li><li><a href="#sec-05" data-key="when">When</a></li><li><a href="#sec-06" data-key="year-over-year">Year/Year</a></li><li><a href="#sec-07" data-key="severity">Severity</a></li><li><a href="#sec-08" data-key="dui">DUI</a></li><li><a href="#sec-09" data-key="speed">Speed</a></li><li><a href="#sec-10" data-key="hit-and-run">Hit &amp; Run</a></li><li><a href="#sec-11" data-key="pedestrians">Ped/Bike</a></li><li><a href="#sec-12" data-key="vision-zero">Vision Zero</a></li><li><a href="#sec-13" data-key="sources">Sources</a></li><li><a href="#sec-14" data-key="methodology">Methods</a></li></ul></nav></div>
+            <div class="menu-pop" id="secMenuPop" hidden><nav aria-label="Sections"><ul><li><a href="#sec-01" data-key="map">Map</a></li><li><a href="#sec-02" data-key="lookup">Lookup</a></li><li><a href="#sec-03" data-key="top-10">Top 10</a></li><li><a href="#sec-04" data-key="overview">Overview</a></li><li><a href="#sec-05" data-key="when">When</a></li><li><a href="#sec-06" data-key="year-over-year">Year/Year</a></li><li><a href="#sec-07" data-key="severity">Severity</a></li><li><a href="#sec-08" data-key="dui">DUI</a></li><li><a href="#sec-09" data-key="speed">Speed</a></li><li><a href="#sec-10" data-key="hit-and-run">Hit &amp; Run</a></li><li><a href="#sec-11" data-key="pedestrians">Ped/Bike</a></li><li><a href="#sec-12" data-key="vision-zero">Vision Zero</a></li><li><a href="#sec-13" data-key="sources">Sources</a></li><li><a href="#sec-14" data-key="methodology">Methods</a></li><li><a href="#sec-15" data-key="about">About</a></li></ul></nav></div>
         </div>
         <a class="hdr-link" href="../#cities">All cities</a>
+        <a class="hdr-link hdr-support goto-sec" href="#sec-15" data-key="about"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M12 3v2"/></svg>Support</a>
         <div class="menu city-menu" id="cityMenu">
             <button type="button" class="hdr-btn" id="cityMenuBtn" aria-expanded="false" aria-controls="cityMenuPop" aria-label="Denver Metro: switch city"><span class="m-dot" style="background:#ff4d4d"></span><span class="hdr-btn-text">Denver Metro</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="menu-pop" id="cityMenuPop" hidden><a class="menu-all" href="../#cities">All cities</a><ul aria-label="All metros"><li><a href="../austin/"><span class="m-dot" style="background:#0ea5e9"></span><span class="m-name">Austin</span><span class="m-state">Texas</span></a></li><li><a href="../bend/"><span class="m-dot" style="background:#92cafc"></span><span class="m-name">Bend–Redmond</span><span class="m-state">Oregon</span></a></li><li><a href="../boston/"><span class="m-dot" style="background:#ec4899"></span><span class="m-name">Boston</span><span class="m-state">Massachusetts</span></a></li><li><a href="../chicago/"><span class="m-dot" style="background:#a855f7"></span><span class="m-name">Chicago</span><span class="m-state">Illinois</span></a></li><li><a href="../colorado-springs/"><span class="m-dot" style="background:#d3ce28"></span><span class="m-name">Colorado Springs Metro</span><span class="m-state">Colorado</span></a></li><li><a href="../dallas/"><span class="m-dot" style="background:#eab308"></span><span class="m-name">Dallas</span><span class="m-state">Texas</span></a></li><li><a href="../denver/" aria-current="page"><span class="m-dot" style="background:#ff4d4d"></span><span class="m-name">Denver Metro</span><span class="m-state">Colorado</span></a></li><li><a href="../detroit/"><span class="m-dot" style="background:#f43f5e"></span><span class="m-name">Detroit</span><span class="m-state">Michigan</span></a></li><li><a href="../eugene/"><span class="m-dot" style="background:#3ee8c8"></span><span class="m-name">Eugene–Springfield</span><span class="m-state">Oregon</span></a></li><li><a href="../fort-worth/"><span class="m-dot" style="background:#84cc16"></span><span class="m-name">Fort Worth</span><span class="m-state">Texas</span></a></li><li><a href="../hampton-roads/"><span class="m-dot" style="background:#99a840"></span><span class="m-name">Hampton Roads</span><span class="m-state">Virginia</span></a></li><li><a href="../houston/"><span class="m-dot" style="background:#14b8a6"></span><span class="m-name">Houston Metro</span><span class="m-state">Texas</span></a></li><li><a href="../nyc/"><span class="m-dot" style="background:#f59e0b"></span><span class="m-name">New York City</span><span class="m-state">New York</span></a></li><li><a href="../northern-virginia/"><span class="m-dot" style="background:#76cf8a"></span><span class="m-name">Northern Virginia</span><span class="m-state">Virginia</span></a></li><li><a href="../oakland/"><span class="m-dot" style="background:#a78bfa"></span><span class="m-name">Oakland Metro</span><span class="m-state">California</span></a></li><li><a href="../philadelphia/"><span class="m-dot" style="background:#06b6d4"></span><span class="m-name">Philadelphia</span><span class="m-state">Pennsylvania</span></a></li><li><a href="../portland/"><span class="m-dot" style="background:#cb869f"></span><span class="m-name">Portland Metro</span><span class="m-state">Oregon</span></a></li><li><a href="../richmond/"><span class="m-dot" style="background:#fc88db"></span><span class="m-name">Richmond Metro</span><span class="m-state">Virginia</span></a></li><li><a href="../riverside/"><span class="m-dot" style="background:#f87171"></span><span class="m-name">Riverside Metro</span><span class="m-state">California</span></a></li><li><a href="../medford/"><span class="m-dot" style="background:#cbabe3"></span><span class="m-name">Rogue Valley</span><span class="m-state">Oregon</span></a></li><li><a href="../sacramento/"><span class="m-dot" style="background:#fbbf24"></span><span class="m-name">Sacramento</span><span class="m-state">California</span></a></li><li><a href="../salem/"><span class="m-dot" style="background:#f7b497"></span><span class="m-name">Salem</span><span class="m-state">Oregon</span></a></li><li><a href="../san-antonio/"><span class="m-dot" style="background:#f97316"></span><span class="m-name">San Antonio</span><span class="m-state">Texas</span></a></li><li><a href="../san-diego/"><span class="m-dot" style="background:#3b82f6"></span><span class="m-name">San Diego</span><span class="m-state">California</span></a></li><li><a href="../sf/"><span class="m-dot" style="background:#14b8a6"></span><span class="m-name">San Francisco</span><span class="m-state">California</span></a></li><li><a href="../san-jose/"><span class="m-dot" style="background:#d946ef"></span><span class="m-name">San Jose Metro</span><span class="m-state">California</span></a></li><li><a href="../seattle/"><span class="m-dot" style="background:#818cf8"></span><span class="m-name">Seattle</span><span class="m-state">Washington</span></a></li><li><a href="../salt-lake-city/"><span class="m-dot" style="background:#67e8f9"></span><span class="m-name">Wasatch Front</span><span class="m-state">Utah</span></a></li><li><a href="../dc/"><span class="m-dot" style="background:#10b981"></span><span class="m-name">Washington DC</span><span class="m-state">District of Columbia</span></a></li></ul></div>
+            <div class="menu-pop" id="cityMenuPop" hidden><a class="menu-all" href="../#cities">All cities</a><ul aria-label="All metros"><li><a href="../austin/"><span class="m-dot" style="background:#0ea5e9"></span><span class="m-name">Austin</span><span class="m-state">Texas</span></a></li><li><a href="../bend/"><span class="m-dot" style="background:#92cafc"></span><span class="m-name">Bend–Redmond</span><span class="m-state">Oregon</span></a></li><li><a href="../boston/"><span class="m-dot" style="background:#ec4899"></span><span class="m-name">Boston</span><span class="m-state">Massachusetts</span></a></li><li><a href="../chicago/"><span class="m-dot" style="background:#a855f7"></span><span class="m-name">Chicago</span><span class="m-state">Illinois</span></a></li><li><a href="../colorado-springs/"><span class="m-dot" style="background:#d3ce28"></span><span class="m-name">Colorado Springs Metro</span><span class="m-state">Colorado</span></a></li><li><a href="../dallas/"><span class="m-dot" style="background:#eab308"></span><span class="m-name">Dallas</span><span class="m-state">Texas</span></a></li><li><a href="../denver/" aria-current="page"><span class="m-dot" style="background:#ff4d4d"></span><span class="m-name">Denver Metro</span><span class="m-state">Colorado</span></a></li><li><a href="../detroit/"><span class="m-dot" style="background:#f43f5e"></span><span class="m-name">Detroit</span><span class="m-state">Michigan</span></a></li><li><a href="../eugene/"><span class="m-dot" style="background:#3ee8c8"></span><span class="m-name">Eugene–Springfield</span><span class="m-state">Oregon</span></a></li><li><a href="../fort-worth/"><span class="m-dot" style="background:#84cc16"></span><span class="m-name">Fort Worth</span><span class="m-state">Texas</span></a></li><li><a href="../hampton-roads/"><span class="m-dot" style="background:#99a840"></span><span class="m-name">Hampton Roads</span><span class="m-state">Virginia</span></a></li><li><a href="../houston/"><span class="m-dot" style="background:#14b8a6"></span><span class="m-name">Houston Metro</span><span class="m-state">Texas</span></a></li><li><a href="../nyc/"><span class="m-dot" style="background:#f59e0b"></span><span class="m-name">New York City</span><span class="m-state">New York</span></a></li><li><a href="../northern-virginia/"><span class="m-dot" style="background:#76cf8a"></span><span class="m-name">Northern Virginia</span><span class="m-state">Virginia</span></a></li><li><a href="../oakland/"><span class="m-dot" style="background:#a78bfa"></span><span class="m-name">Oakland Metro</span><span class="m-state">California</span></a></li><li><a href="../philadelphia/"><span class="m-dot" style="background:#06b6d4"></span><span class="m-name">Philadelphia</span><span class="m-state">Pennsylvania</span></a></li><li><a href="../portland/"><span class="m-dot" style="background:#cb869f"></span><span class="m-name">Portland Metro</span><span class="m-state">Oregon</span></a></li><li><a href="../richmond/"><span class="m-dot" style="background:#fc88db"></span><span class="m-name">Richmond Metro</span><span class="m-state">Virginia</span></a></li><li><a href="../riverside/"><span class="m-dot" style="background:#f87171"></span><span class="m-name">Riverside Metro</span><span class="m-state">California</span></a></li><li><a href="../medford/"><span class="m-dot" style="background:#cbabe3"></span><span class="m-name">Rogue Valley</span><span class="m-state">Oregon</span></a></li><li><a href="../sacramento/"><span class="m-dot" style="background:#fbbf24"></span><span class="m-name">Sacramento</span><span class="m-state">California</span></a></li><li><a href="../salem/"><span class="m-dot" style="background:#f7b497"></span><span class="m-name">Salem</span><span class="m-state">Oregon</span></a></li><li><a href="../san-antonio/"><span class="m-dot" style="background:#f97316"></span><span class="m-name">San Antonio</span><span class="m-state">Texas</span></a></li><li><a href="../san-diego/"><span class="m-dot" style="background:#3b82f6"></span><span class="m-name">San Diego</span><span class="m-state">California</span></a></li><li><a href="../sf/"><span class="m-dot" style="background:#14b8a6"></span><span class="m-name">San Francisco</span><span class="m-state">California</span></a></li><li><a href="../san-jose/"><span class="m-dot" style="background:#d946ef"></span><span class="m-name">San Jose Metro</span><span class="m-state">California</span></a></li><li><a href="../seattle/"><span class="m-dot" style="background:#818cf8"></span><span class="m-name">Seattle</span><span class="m-state">Washington</span></a></li><li><a href="../salt-lake-city/"><span class="m-dot" style="background:#67e8f9"></span><span class="m-name">Wasatch Front</span><span class="m-state">Utah</span></a></li><li><a href="../dc/"><span class="m-dot" style="background:#10b981"></span><span class="m-name">Washington DC</span><span class="m-state">District of Columbia</span></a></li></ul><a class="menu-support goto-sec" href="#sec-15" data-key="about"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M12 3v2"/></svg><span class="ms-text">Support crashmaps<span class="ms-sub">Free, no ads. Who made it and why</span></span></a></div>
         </div>
     </div>
 </div></header>
@@ -961,6 +991,9 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 </div>
 </div></section>
 
+<!-- 15 ABOUT -->
+<section class="sec" id="sec-15" data-key="about"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-15" aria-label="Show About details" data-name="About details"><span class="st-text"><span class="st-lbl">About</span><span class="st-line"><span class="st-v">&rarr;</span><span class="st-d">Who made this, and why</span></span></span><span class="st-act" aria-hidden="true"><span class="st-show">Show</span><span class="st-hide">Hide</span><span class="st-chev"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></span></button><div class="sec-body" id="sb-15"><div class="sec-hdr"><div class="sec-num">15 &mdash; About</div><h2 class="sec-title">Who made this, and why</h2><p class="sec-desc">One person, public records, no ads.</p></div><div class="about-card"><div class="about-main"><p>I&rsquo;m one person in Denver. I started crashmaps when Denver was drifting from its Vision Zero goal and I wanted to see where people were actually getting hurt. It now covers 29 metros, all built from public agency records.</p><p>The site is free, with no ads, accounts or tracking, and it&rsquo;ll stay that way. I pay the running costs myself.</p><p class="about-dim">AI wrote the code. The data and design decisions are mine, and the Sources section lists where every number comes from.</p></div><div class="about-help"><h3>Help keep it free</h3><p>If a dashboard has been useful to you, you can chip in for a coffee.</p><a class="btn-coffee" href="https://buymeacoffee.com/flu.2" target="_blank" rel="noopener noreferrer"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M12 3v2"/></svg>Buy me a coffee</a><p class="about-note">Opens buymeacoffee.com. Every dashboard stays free either way.</p><div class="about-ways"><h4>Other ways to help</h4><ul><li><a href="https://crashmaps.org/denver/" data-share>Share your city&rsquo;s dashboard</a><span class="share-status" role="status"></span></li><li><a href="../#contact">Request a city</a></li><li><a href="../#contact">Report a data issue</a></li></ul></div></div></div></div></section>
+
 </main>
 <footer><p>Data: <a href="https://www.codot.gov/safety/traffic-safety/data-analysis/crash-data" target="_blank" rel="noopener noreferrer">CDOT Crash Data</a> &middot; <a href="https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Transportation-and-Infrastructure/Programs-Services/Vision-Zero" target="_blank" rel="noopener noreferrer">Vision Zero Denver</a> &middot; <a href="https://www.codot.gov" target="_blank" rel="noopener noreferrer">CDOT</a><br>Unofficial. Built from public agency records, which the agencies do not guarantee to be complete or accurate; not for legal use. Intersection names and route lines &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors (ODbL).<br>Built for <a href="https://www.reddit.com/r/Denver" target="_blank" rel="noopener noreferrer">r/Denver</a> &middot; <a href="https://buymeacoffee.com/flu.2" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></footer>
 
@@ -1235,6 +1268,15 @@ function mapFailed(){const f=document.getElementById('mapFallback');if(f)f.class
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(()=>done(true),()=>done(fallback(url)));
     else done(fallback(url));
   });
+  // About, "Share your city's dashboard": the phone's share sheet where there is one, else copy the
+  // dashboard's address (no view state); says so for 2 s
+  document.querySelectorAll('a[data-share]').forEach(a=>{const st=a.nextElementSibling;let t2=null;
+    a.addEventListener('click',e=>{e.preventDefault();const url=a.href;
+      if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:document.title,url}).catch(()=>{});return}
+      const say=ok=>{clearTimeout(t2);st.style.color=ok?'':'var(--warn)';st.textContent=ok?'Link copied':'Copy the address from the address bar';t2=setTimeout(()=>{st.textContent=''},2000)};
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(()=>say(true),()=>say(fallback(url)));
+      else say(fallback(url));
+    })});
 })();
 
 // Street lookup: the grid (crashes per 200 m square) loads when someone uses the lookup
@@ -2133,8 +2175,10 @@ return {trigger:triggerLookup,rerender:()=>{if(lastLat!==null)showReport(lastLat
     const frame=document.getElementById('frame');
     const navLinks=[...document.querySelectorAll('#secNav a')];
     const menuLinks=[...document.querySelectorAll('#secMenuPop a')];
+    // The Sections menu lists every section; the desktop strip leaves out About (reached from the header's Support link)
+    const secLinks=menuLinks.length?menuLinks:navLinks;
     const secLabel=document.getElementById('secMenuLabel'),secBtn=document.getElementById('secMenuBtn');
-    const sections=navLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    const sections=secLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
     // Phones: section 01's header is hidden (the short hero and the map card stand in for it), and every
     // later section is a collapsed card that opens in place (mobile redesign, Nov 28, 2026)
     const phoneQ=window.matchMedia('(max-width:768px)');
@@ -2146,7 +2190,7 @@ return {trigger:triggerLookup,rerender:()=>{if(lastLat!==null)showReport(lastLat
     }
     window.openSection=function(el){const sec=el&&el.closest&&el.closest('.sec');if(sec&&!sec.classList.contains('open'))setSec(sec,true)};
     document.querySelectorAll('.sec-toggle').forEach(b=>b.addEventListener('click',()=>{const sec=b.closest('.sec');setSec(sec,!sec.classList.contains('open'))}));
-    const KEYS={};navLinks.forEach(a=>{KEYS[a.dataset.key]=a.getAttribute('href').slice(1)});
+    const KEYS={};secLinks.forEach(a=>{KEYS[a.dataset.key]=a.getAttribute('href').slice(1)});
     const ALIAS={top10:'top-10',intersections:'top-10',regions:'overview',yoy:'year-over-year',trends:'year-over-year',
         hr:'hit-and-run',ped:'pedestrians','ped-bike':'pedestrians',cyclists:'pedestrians',vz:'vision-zero',street:'lookup'};
     // Section anchors stop 16 px below the sticky frame: scroll-margin-top = header + nav height + 16
@@ -2164,7 +2208,7 @@ return {trigger:triggerLookup,rerender:()=>{if(lastLat!==null)showReport(lastLat
         if(last&&innerHeight+scrollY>=document.documentElement.scrollHeight-2&&last.getBoundingClientRect().top<innerHeight)id=last.id;
         if(id===current)return;current=id;
         // The section on screen is part of the shareable state (#section=); replaces the history entry, never adds one
-        const on=navLinks.find(a=>a.getAttribute('href')==='#'+id);
+        const on=secLinks.find(a=>a.getAttribute('href')==='#'+id);
         if(window.stateSection)stateSection(on?on.dataset.key:'');
         let label='Sections';
         navLinks.concat(menuLinks).forEach(a=>{if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','location');label=a.textContent}else a.removeAttribute('aria-current')});
@@ -2205,20 +2249,22 @@ return {trigger:triggerLookup,rerender:()=>{if(lastLat!==null)showReport(lastLat
     document.addEventListener('click',e=>menus.forEach(m=>{if(!m.box.contains(e.target))m.close(false)}));
     document.addEventListener('keydown',e=>{if(e.key==='Escape')menus.forEach(m=>{if(!m.pop.hidden)m.close(true)})});
     // A nav click is a step the Back button returns from: the section goes into a new history entry
-    navLinks.concat(menuLinks).forEach(a=>a.addEventListener('click',e=>{
+    // The header's Support link and the phone city menu's "Support crashmaps" go to About the same way
+    const gotoLinks=[...document.querySelectorAll('a.goto-sec')];
+    navLinks.concat(menuLinks,gotoLinks).forEach(a=>a.addEventListener('click',e=>{
         e.preventDefault();closeAll();const id=a.getAttribute('href').slice(1);
         if(window.stateSection)stateSection(a.dataset.key,true);
         go(id,'smooth',e.detail===0)}));
     // #section=severity, or a number (#section=7), or an older alias (#section=yoy)
     function sectionId(v){v=String(v).toLowerCase();if(/^\d+$/.test(v))return 'sec-'+v.padStart(2,'0');v=ALIAS[v]||v;return KEYS[v]||null}
-    window.sectionKey=v=>{const id=sectionId(v);const a=id&&navLinks.find(x=>x.getAttribute('href')==='#'+id);return a?a.dataset.key:''};
+    window.sectionKey=v=>{const id=sectionId(v);const a=id&&secLinks.find(x=>x.getAttribute('href')==='#'+id);return a?a.dataset.key:''};
     // Opening a link or moving back and forward: go to the section, then re-align once if the
     // page above it settled while the reader has not scrolled
     window.goSection=function(key,how){
         const id=sectionId(key);if(!id)return;go(id,how||'instant',false);const y=scrollY;
         setTimeout(()=>{const t=anchorEl(id);if(scrollY===y&&t&&Math.abs(t.getBoundingClientRect().top-frameH()-(phoneQ.matches?8:16))>4)go(id,'instant',false)},600);
     };
-    window.currentSection=()=>{const a=navLinks.find(x=>x.getAttribute('href')==='#'+current);return a?a.dataset.key:''};
+    window.currentSection=()=>{const a=secLinks.find(x=>x.getAttribute('href')==='#'+current);return a?a.dataset.key:''};
 })();
 
 
