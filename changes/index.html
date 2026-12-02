@@ -74,16 +74,16 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .ch-kicker{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .ch-page h1{font-family:'Playfair Display','Playfair Display Fallback',serif;font-size:40px;font-weight:700;line-height:1.15;margin:8px 0}
 .ch-lede{max-width:720px;font-size:15px;line-height:1.5;color:#a7acc2}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.chip{display:inline-flex;align-items:center;gap:8px;height:var(--h-compact);padding:0 12px;border-radius:16px;border:var(--b-ctl);background:transparent;color:var(--text);font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:var(--t-color);flex-shrink:0}
-.chip:hover{background:var(--fill);border-color:var(--text-dim)}
-.chip[aria-pressed=true]{border-color:var(--accent);background:rgba(255,77,77,.14);color:#fff}
 .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block}
-.ch-filters{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.ch-filters{display:flex;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}
 .ch-sel{position:relative;display:inline-flex}
 .ch-sel select{appearance:none;-webkit-appearance:none;height:var(--h-compact);padding:0 36px 0 12px;background:var(--fill);border:var(--b-ctl);border-radius:var(--r-ctl);color:var(--text);font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:var(--t-color)}
 .ch-sel select:hover{border-color:var(--text-dim)}
-#chMetro{width:240px}#chType{width:160px}
+#chState{width:200px}#chMetro{width:240px}#chType{width:160px}
+/* The picked state's color dot sits inside its dropdown, left of the text; none for "All states" */
+.ch-sel .ch-dot{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.ch-sel .ch-dot[hidden]{display:none}
+.ch-sel.has-dot select{padding-left:28px}
 .ch-sel .ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-dim);pointer-events:none}
 .ch-count{font-size:13px;color:var(--text-dim)}
 .ch-list{list-style:none;margin-top:24px}
@@ -109,13 +109,10 @@ footer a:hover{color:var(--text)}
 @media(max-width:768px){
     .ch-page{padding-top:24px}
     .ch-page h1{font-size:30px}
-    /* Chips scroll sideways on one row; 44 px tap height like every phone control */
-    .chips{flex-wrap:nowrap;overflow-x:auto;margin:20px calc(-1 * var(--gutter)) 0;padding:0 var(--gutter) 2px;scrollbar-width:none}
-    .chips::-webkit-scrollbar{display:none}
-    .chip{height:var(--h-std);border-radius:22px}
-    .ch-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-    .ch-sel select,#chMetro,#chType{width:100%;height:var(--h-std)}
-    .ch-count{grid-column:1/-1}
+    /* State and Metro side by side, Type on the next line at half width; 44 px like every phone control */
+    .ch-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:20px}
+    .ch-sel{display:flex;min-width:0}
+    .ch-sel select,#chState,#chMetro,#chType{width:100%;height:var(--h-std)}
     .ch-list{margin-top:12px}
     .ch{display:block;padding:14px 0}
     /* Phone (mockup): date and type on one line, then the title, the scope, the text */
@@ -154,10 +151,8 @@ footer a:hover{color:var(--text)}
     <div class="ch-kicker">crashmaps</div>
     <h1>What changed</h1>
     <p class="ch-lede">Fixes, data updates and new cities, newest first. Numbers you saw before an update may have moved; this is why.</p>
-    <div class="chips" role="group" aria-label="State">
-        <button type="button" class="chip" data-state="" aria-pressed="true">All</button><button type="button" class="chip" data-state="california" aria-pressed="false"><span class="dot" style="background:#ffd2b3" aria-hidden="true"></span>California</button><button type="button" class="chip" data-state="colorado" aria-pressed="false"><span class="dot" style="background:#ff9a8a" aria-hidden="true"></span>Colorado</button><button type="button" class="chip" data-state="district-of-columbia" aria-pressed="false"><span class="dot" style="background:#3ad9a0" aria-hidden="true"></span>District of Columbia</button><button type="button" class="chip" data-state="illinois" aria-pressed="false"><span class="dot" style="background:#dd72f2" aria-hidden="true"></span>Illinois</button><button type="button" class="chip" data-state="massachusetts" aria-pressed="false"><span class="dot" style="background:#f070c4" aria-hidden="true"></span>Massachusetts</button><button type="button" class="chip" data-state="michigan" aria-pressed="false"><span class="dot" style="background:#f7608f" aria-hidden="true"></span>Michigan</button><button type="button" class="chip" data-state="new-york" aria-pressed="false"><span class="dot" style="background:#f5d63d" aria-hidden="true"></span>New York</button><button type="button" class="chip" data-state="oregon" aria-pressed="false"><span class="dot" style="background:#b4f0b4" aria-hidden="true"></span>Oregon</button><button type="button" class="chip" data-state="pennsylvania" aria-pressed="false"><span class="dot" style="background:#d6ec5a" aria-hidden="true"></span>Pennsylvania</button><button type="button" class="chip" data-state="texas" aria-pressed="false"><span class="dot" style="background:#b0eefa" aria-hidden="true"></span>Texas</button><button type="button" class="chip" data-state="utah" aria-pressed="false"><span class="dot" style="background:#c9e07a" aria-hidden="true"></span>Utah</button><button type="button" class="chip" data-state="virginia" aria-pressed="false"><span class="dot" style="background:#cdb2ff" aria-hidden="true"></span>Virginia</button><button type="button" class="chip" data-state="washington" aria-pressed="false"><span class="dot" style="background:#8b9dff" aria-hidden="true"></span>Washington</button>
-    </div>
     <div class="ch-filters">
+        <label class="ch-sel" id="chStateWrap"><span class="sr-only">State</span><span class="dot ch-dot" id="chDot" aria-hidden="true" hidden></span><select id="chState"><option value="">All states</option><option value="california" data-color="#ffd2b3">California</option><option value="colorado" data-color="#ff9a8a">Colorado</option><option value="district-of-columbia" data-color="#3ad9a0">District of Columbia</option><option value="illinois" data-color="#dd72f2">Illinois</option><option value="massachusetts" data-color="#f070c4">Massachusetts</option><option value="michigan" data-color="#f7608f">Michigan</option><option value="new-york" data-color="#f5d63d">New York</option><option value="oregon" data-color="#b4f0b4">Oregon</option><option value="pennsylvania" data-color="#d6ec5a">Pennsylvania</option><option value="texas" data-color="#b0eefa">Texas</option><option value="utah" data-color="#c9e07a">Utah</option><option value="virginia" data-color="#cdb2ff">Virginia</option><option value="washington" data-color="#8b9dff">Washington</option></select><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
         <label class="ch-sel"><span class="sr-only">Metro</span><select id="chMetro"><option value="">All metros</option><option value="austin" data-st="texas">Austin</option><option value="bend" data-st="oregon">Bend–Redmond</option><option value="boston" data-st="massachusetts">Boston</option><option value="chicago" data-st="illinois">Chicago</option><option value="colorado-springs" data-st="colorado">Colorado Springs Metro</option><option value="dallas" data-st="texas">Dallas</option><option value="denver" data-st="colorado">Denver Metro</option><option value="detroit" data-st="michigan">Detroit</option><option value="eugene" data-st="oregon">Eugene–Springfield</option><option value="fort-worth" data-st="texas">Fort Worth</option><option value="hampton-roads" data-st="virginia">Hampton Roads</option><option value="houston" data-st="texas">Houston Metro</option><option value="nyc" data-st="new-york">New York City</option><option value="northern-virginia" data-st="virginia">Northern Virginia</option><option value="oakland" data-st="california">Oakland Metro</option><option value="philadelphia" data-st="pennsylvania">Philadelphia</option><option value="portland" data-st="oregon">Portland Metro</option><option value="richmond" data-st="virginia">Richmond Metro</option><option value="riverside" data-st="california">Riverside Metro</option><option value="medford" data-st="oregon">Rogue Valley</option><option value="sacramento" data-st="california">Sacramento</option><option value="salem" data-st="oregon">Salem</option><option value="san-antonio" data-st="texas">San Antonio</option><option value="san-diego" data-st="california">San Diego</option><option value="sf" data-st="california">San Francisco</option><option value="san-jose" data-st="california">San Jose Metro</option><option value="seattle" data-st="washington">Seattle</option><option value="salt-lake-city" data-st="utah">Wasatch Front</option><option value="dc" data-st="district-of-columbia">Washington DC</option></select><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
         <label class="ch-sel"><span class="sr-only">Type of change</span><select id="chType"><option value="">All types</option><option value="new-city">New city</option><option value="removed">Removed</option><option value="data">Data</option><option value="fix">Fix</option><option value="design">Design</option></select><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
         <span class="ch-count" id="chCount" role="status">23 changes</span>
@@ -217,15 +212,18 @@ footer a:hover{color:var(--text)}
 
 </script>
 <script>
-/* Filters: state chips, metro and type dropdowns. The view lives in the hash: #san-diego, #oregon, #oregon&type=fix */
+/* Filters: state, metro and type dropdowns. The view lives in the hash: #san-diego, #oregon, #oregon&type=fix */
 (function(){
     var METROS={"austin":{"n":"Austin","st":"texas"},"bend":{"n":"Bend–Redmond","st":"oregon"},"boston":{"n":"Boston","st":"massachusetts"},"chicago":{"n":"Chicago","st":"illinois"},"colorado-springs":{"n":"Colorado Springs Metro","st":"colorado"},"dallas":{"n":"Dallas","st":"texas"},"denver":{"n":"Denver Metro","st":"colorado"},"detroit":{"n":"Detroit","st":"michigan"},"eugene":{"n":"Eugene–Springfield","st":"oregon"},"fort-worth":{"n":"Fort Worth","st":"texas"},"hampton-roads":{"n":"Hampton Roads","st":"virginia"},"houston":{"n":"Houston Metro","st":"texas"},"nyc":{"n":"New York City","st":"new-york"},"northern-virginia":{"n":"Northern Virginia","st":"virginia"},"oakland":{"n":"Oakland Metro","st":"california"},"philadelphia":{"n":"Philadelphia","st":"pennsylvania"},"portland":{"n":"Portland Metro","st":"oregon"},"richmond":{"n":"Richmond Metro","st":"virginia"},"riverside":{"n":"Riverside Metro","st":"california"},"medford":{"n":"Rogue Valley","st":"oregon"},"sacramento":{"n":"Sacramento","st":"california"},"salem":{"n":"Salem","st":"oregon"},"san-antonio":{"n":"San Antonio","st":"texas"},"san-diego":{"n":"San Diego","st":"california"},"sf":{"n":"San Francisco","st":"california"},"san-jose":{"n":"San Jose Metro","st":"california"},"seattle":{"n":"Seattle","st":"washington"},"salt-lake-city":{"n":"Wasatch Front","st":"utah"},"dc":{"n":"Washington DC","st":"district-of-columbia"}},STATES={"california":{"n":"California","m":["oakland","riverside","sacramento","san-diego","sf","san-jose"]},"colorado":{"n":"Colorado","m":["colorado-springs","denver"]},"district-of-columbia":{"n":"District of Columbia","m":["dc"]},"illinois":{"n":"Illinois","m":["chicago"]},"massachusetts":{"n":"Massachusetts","m":["boston"]},"michigan":{"n":"Michigan","m":["detroit"]},"new-york":{"n":"New York","m":["nyc"]},"oregon":{"n":"Oregon","m":["bend","eugene","portland","medford","salem"]},"pennsylvania":{"n":"Pennsylvania","m":["philadelphia"]},"texas":{"n":"Texas","m":["austin","dallas","fort-worth","houston","san-antonio"]},"utah":{"n":"Utah","m":["salt-lake-city"]},"virginia":{"n":"Virginia","m":["hampton-roads","northern-virginia","richmond"]},"washington":{"n":"Washington","m":["seattle"]}};
-    var chips=[].slice.call(document.querySelectorAll('.chip')),metro=document.getElementById('chMetro'),type=document.getElementById('chType');
+    var state=document.getElementById('chState'),metro=document.getElementById('chMetro'),type=document.getElementById('chType');
+    var dot=document.getElementById('chDot'),stWrap=document.getElementById('chStateWrap');
     var items=[].slice.call(document.querySelectorAll('.ch')),count=document.getElementById('chCount');
     var empty=document.getElementById('chEmpty'),emptyTxt=document.getElementById('chEmptyTxt'),all=document.getElementById('chAll');
     var opts=[].slice.call(metro.options).slice(1),ST={state:'',metro:'',type:''};
     function apply(write){
-        chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-state')===ST.state))});
+        state.value=ST.state;
+        var so=state.options[state.selectedIndex],col=ST.state&&so?so.getAttribute('data-color'):'';
+        dot.hidden=!col;if(col)dot.style.background=col;stWrap.classList.toggle('has-dot',!!col);
         opts.forEach(function(o){var show=!ST.state||o.getAttribute('data-st')===ST.state;o.hidden=!show;o.disabled=!show});
         metro.value=ST.metro;type.value=ST.type;
         var want=ST.metro?[ST.metro]:(ST.state?STATES[ST.state].m:null),n=0;
@@ -254,18 +252,13 @@ footer a:hover{color:var(--text)}
         if(ST.metro)ST.state=METROS[ST.metro].st;
         if(ST.type&&!type.querySelector('option[value="'+ST.type+'"]'))ST.type='';
     }
-    chips.forEach(function(c){c.addEventListener('click',function(){
-        var s=c.getAttribute('data-state');ST.state=(s===ST.state&&s)?'':s;ST.metro='';apply(true);
-    })});
+    state.addEventListener('change',function(){ST.state=state.value;ST.metro='';apply(true)});
     metro.addEventListener('change',function(){ST.metro=metro.value;if(ST.metro)ST.state=METROS[ST.metro].st;apply(true)});
     type.addEventListener('change',function(){ST.type=type.value;apply(true)});
     all.addEventListener('click',function(){ST={state:'',metro:'',type:''};apply(true)});
     window.addEventListener('popstate',function(){read();apply(false)});
     window.addEventListener('hashchange',function(){read();apply(false)});
     read();apply(false);
-    // Phones: the chip row scrolls sideways; bring the selected state into view
-    var on=document.querySelector('.chip[aria-pressed=true]'),row=on&&on.parentNode;
-    if(on&&row.scrollWidth>row.clientWidth)row.scrollLeft=on.offsetLeft-row.offsetLeft-16;
 })();
 </script>
 </body>
