@@ -145,7 +145,7 @@ details[open]::details-content{block-size:auto}
 .lg-item{display:flex;align-items:center;gap:8px;white-space:nowrap}
 /* Map key (Nov 28): one 44 px strip under the map, items spread on one line; the about row under it is one 48 px line */
 .map-key{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 1.25rem;background:#0f1118;border-top:1px solid var(--border);font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden}
-.mk-item{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}.mk-item svg{flex-shrink:0}
+.mk-item{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}.mk-item svg{flex-shrink:0}.mk-scope{color:var(--text-dim)}
 details.map-notes>summary{min-height:48px;flex-wrap:nowrap}.map-notes .mn-i{display:inline-flex;flex-shrink:0;color:var(--text-dim)}
 .map-notes .mn-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .map-notes>summary::after{flex-shrink:0}.lg-item svg{flex-shrink:0}.lg-item[hidden]{display:none}
@@ -163,7 +163,6 @@ details.map-notes>summary{min-height:48px;flex-wrap:nowrap}.map-notes .mn-i{disp
 .map-panel[hidden]{display:none}
 .map-panel-close{position:absolute;top:4px;right:4px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:var(--r-ctl);color:var(--text-dim);cursor:pointer}
 .map-panel-close:hover{color:var(--text)}
-.map-nc{padding:.75rem 1.25rem;font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:12px;line-height:1.5;color:var(--text-dim)}.map-nc strong{color:var(--text);font-weight:600}
 .chart-notes-body p+p{margin-top:.5rem}
 @media(max-width:768px){#crashMap{height:350px}}
 .leaflet-container{font-family:'DM Sans','DM Sans Fallback',sans-serif!important}
@@ -352,7 +351,6 @@ main a.btn-coffee{align-self:stretch;justify-content:center}
 .tb-icon{width:44px;min-width:44px;height:44px;padding:0;justify-content:center;flex-shrink:0}.tb-icon .tb-lbl{display:none}
 .map-msg{padding:0 .75rem .65rem}
 .map-panel{padding:1rem 3.5rem 1rem 1rem}
-.map-nc{padding:.75rem 1rem}
 .chart-metro{padding:6px 30px 6px 10px;height:var(--h-std)}
 .map-btn,.commute-toggle,.map-filter-toggle,.commute-go,.commute-clear,.chart-metro,.map-metro-select,.mf-select,.btn-primary,.map-search input,.commute-field input{min-height:var(--h-std)}
 .chart-box{height:220px}.chart-box.tall{height:280px}.chart-box.short{height:180px}
@@ -467,7 +465,7 @@ span.m-only{display:inline}div.m-only{display:block}
 .map-card>.card-top{display:none}
 .map-card .map-toolbar{border-radius:12px 12px 0 0}
 .m-intro{display:block;margin-top:16px}.m-intro .hero-sub{font-size:15px;margin-bottom:0}
-.route-list{padding:.75rem 1rem}.map-key{padding:0 1rem}
+.route-list{padding:.75rem 1rem}.map-key{padding:0 1rem}.mk-scope{display:none}
 /* Collapsed section cards: mono label, one headline number, chevron; a tap opens the charts in place */
 main>.sec{margin-top:8px;scroll-margin-top:calc(var(--frame-h) + 8px)}
 #sec-02{margin-top:24px}
@@ -658,10 +656,11 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
         <span class="mk-item"><span class="lg-top" aria-hidden="true">1</span>Top 10</span>
         <span class="mk-item"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#99a840" fill-opacity=".85" stroke="#fff" stroke-width="1"/></svg>Hotspot</span>
         <span class="mk-item"><svg width="38" height="16" aria-hidden="true"><circle cx="4" cy="11" r="3" fill="#99a840" fill-opacity=".85" stroke="#fff" stroke-width="1"/><circle cx="14" cy="9" r="5" fill="#99a840" fill-opacity=".85" stroke="#fff" stroke-width="1"/><circle cx="29" cy="8" r="7" fill="#99a840" fill-opacity=".85" stroke="#fff" stroke-width="1"/></svg>More crashes</span>
+        <span class="mk-item mk-scope">The 65 busiest spots</span>
     </div>
     <div class="route-list" id="commuteList" hidden></div>
     <div class="map-panel" id="mapPanel" hidden tabindex="-1" role="region" aria-label="Hotspot details"></div>
-    <details class="chart-notes map-notes"><summary><span class="mn-i"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></span><span class="mn-t">About this map and your privacy</span></summary><div class="chart-notes-body"><div class="m-legend-more"><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#9aa3b8" stroke-width="2" stroke-opacity=".55"/></svg>Highway</div><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#5b6174" stroke-width="2" stroke-opacity=".55"/></svg>Arterial</div></div><p><strong class="lead-in">Privacy:</strong> This page has no backend, no analytics, and no cookies, and nothing you type is stored by crashmaps. Fonts and data come from crashmaps.org itself. Loading the map and charts fetches scripts from cdnjs (Cloudflare) and map tiles from CARTO, and each of those services sees your IP address. An address you search is sent to <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a>, and commute start and end points are sent to the public <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a> routing server. Those requests are subject to each service&rsquo;s privacy policy.</p></div></details>
+    <details class="chart-notes map-notes"><summary><span class="mn-i"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></span><span class="mn-t">About this map &middot; 65 busiest spots shown</span></summary><div class="chart-notes-body"><p><strong class="lead-in">On the map:</strong> the 65 busiest spots in Hampton Roads, each with 57 or more crashes in 2022&ndash;2024. Together they hold 4,835 of the 66,099 crashes. The Ped, Bike and Fatal filters choose among these 65.</p><p><strong class="lead-in">What it misses:</strong> on long, fast roads, crashes are spread out over miles, so no single spot builds up enough to be drawn, even where people have died. Those crashes still count in every total and chart.</p><p><strong class="lead-in">Street lookup:</strong> it counts spots with two or more crashes, so 6,344 crashes that were alone in their spot are left out of lookup results.</p><div class="m-legend-more"><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#9aa3b8" stroke-width="2" stroke-opacity=".55"/></svg>Highway</div><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#5b6174" stroke-width="2" stroke-opacity=".55"/></svg>Arterial</div></div><p><strong class="lead-in">Privacy:</strong> This page has no backend, no analytics, and no cookies, and nothing you type is stored by crashmaps. Fonts and data come from crashmaps.org itself. Loading the map and charts fetches scripts from cdnjs (Cloudflare) and map tiles from CARTO, and each of those services sees your IP address. An address you search is sent to <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a>, and commute start and end points are sent to the public <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a> routing server. Those requests are subject to each service&rsquo;s privacy policy.</p></div></details>
 </div>
 <div class="m-intro"><p class="hero-sub">Where, when, and why traffic crashes happen across Virginia Beach, Norfolk, Chesapeake, Newport News, and 3 more cities &mdash; built from VDOT/DMV crash records.</p></div>
 <script>
