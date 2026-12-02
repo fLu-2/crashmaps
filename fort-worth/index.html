@@ -156,6 +156,22 @@ details.map-notes>summary{min-height:48px;flex-wrap:nowrap}.map-notes .mn-i{disp
 .pin-marker.ab{width:26px;height:26px}
 .map-hint{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;background:rgba(8,9,13,.6);color:#fff;font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity 200ms ease-out}
 .map-hint.show{opacity:1}
+.map-theme-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:var(--r-ctl);border:1px solid #2a2e42;background:rgba(15,17,24,.92);color:var(--text);font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:13px;font-weight:500;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:var(--t-color)}
+.map-theme-btn:hover{background:#1a1d2b}
+/* Light map (Dec 1): only the map's own controls and white marks change; the page stays dark */
+#crashMap.map-light{background:#f2f2ef}
+.map-light .map-theme-btn{background:rgba(255,255,255,.95);color:#1f2330;border-color:#b9bdc9;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.map-light .map-theme-btn:hover{background:#eef0f4}
+.map-light .leaflet-control-zoom{border-color:#b9bdc9!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important}
+.map-light .leaflet-control-zoom a{background:rgba(255,255,255,.95)!important;color:#1f2330!important;border-color:#b9bdc9!important}
+.map-light .leaflet-control-zoom a:hover{background:#eef0f4!important}
+.map-light .leaflet-control-attribution{background:rgba(255,255,255,.85)!important;color:#4a4f66!important}
+.map-light .leaflet-control-attribution a{color:#1f2330!important}
+.map-light path.mk-white{stroke:#08090d}
+.map-light path.mk-halo{stroke:rgba(8,9,13,.55)}
+.map-light .top-marker{border-color:#08090d}
+.map-light .top-marker.sel{box-shadow:0 0 0 3px #08090d,0 1px 4px rgba(0,0,0,.35)}
+.map-light .pin-marker{box-shadow:0 0 0 1px #08090d,0 1px 6px rgba(0,0,0,.35)}
 .map-msg{display:flex;align-items:flex-start;gap:6px;padding:0 1rem .65rem;font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:13px;line-height:1.4}
 .map-msg[hidden]{display:none}.map-msg .ico{flex-shrink:0;margin-top:1px}
 .map-msg.warn,.state-warn{color:var(--warn)}.map-msg.ok,.state-ok{color:var(--ok)}
@@ -726,7 +742,7 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 </div></section>
 
 <!-- 03 DANGEROUS INTERSECTIONS -->
-<section class="sec" id="sec-03" data-key="top-10"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-03" aria-label="Show Top 10 charts" data-name="Top 10 charts"><span class="st-text"><span class="st-lbl">Top 10<span class="st-yr"> &middot; 2023&ndash;25</span></span><span class="st-line"><span class="st-v">285</span><span class="st-d">crashes at the #1 spot</span></span></span><span class="st-act" aria-hidden="true"><span class="st-show">Show</span><span class="st-hide">Hide</span><span class="st-chev"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></span></button><div class="sec-body" id="sb-03"><div class="sec-hdr"><div class="sec-num">03 &mdash; <span class="lbl-long">Dangerous Intersections</span><span class="lbl-short">Intersections</span></div><h2 class="sec-title">The Top 10 Crash Sites</h2><p class="sec-desc">Ranked by total crash volume across Fort Worth. Busy roads rank high partly because they carry more traffic.</p></div>
+<section class="sec" id="sec-03" data-key="top-10"><button type="button" class="sec-toggle" aria-expanded="false" aria-controls="sb-03" aria-label="Show Top 10 charts" data-name="Top 10 charts"><span class="st-text"><span class="st-lbl">Top 10<span class="st-yr"> &middot; 2023&ndash;25</span></span><span class="st-line"><span class="st-v">285</span><span class="st-d">crashes at the #1 spot</span></span></span><span class="st-act" aria-hidden="true"><span class="st-show">Show</span><span class="st-hide">Hide</span><span class="st-chev"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></span></button><div class="sec-body" id="sb-03"><div class="sec-hdr"><div class="sec-num">03 &mdash; <span class="lbl-long">Dangerous Intersections</span><span class="lbl-short">Intersections</span></div><h2 class="sec-title">The Top 10 Crash Sites</h2><p class="sec-desc">Ranked by number of crashes. This shows where crashes pile up, not which trip is riskiest; busy roads rank high partly because they carry more traffic.</p></div>
 <div class="card">
     <div class="card-top">
         <div>
@@ -1506,10 +1522,41 @@ const map=L.map('crashMap',{zoomControl:false,scrollWheelZoom:false,dragging:!co
 map.attributionControl.setPrefix(false);
 L.control.zoom({position:'bottomright'}).addTo(map);
 map.createPane('labels');map.getPane('labels').style.zIndex=350;map.getPane('labels').style.pointerEvents='none';
-const tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png?key=cb1_5d5k_1_728050e3f77e99607f59bc94',{
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19
-}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png?key=cb1_5d5k_1_728050e3f77e99607f59bc94',{subdomains:'abcd',maxZoom:19,pane:'labels'}).addTo(map);
+// Light map option (Dec 1): the reader can switch the basemap to CARTO light; only the map changes, the choice is remembered
+const mapEl=map.getContainer();
+const BASEMAPS={dark:['dark_nolabels','dark_only_labels'],light:['light_nolabels','light_only_labels']};
+function tileUrl(style){return 'https://{s}.basemaps.cartocdn.com/'+style+'/{z}/{x}/{y}{r}.png?key=cb1_5d5k_1_728050e3f77e99607f59bc94'}
+let mapTheme='dark';
+try{if(localStorage.getItem('crashmapsMapTheme')==='light')mapTheme='light'}catch(e){}
+// New layers on each switch: Leaflet 1.9's setUrl() redraws at a fractional zoom (zoomSnap 0.5) and asks for tiles that don't exist
+function baseLayer(t){return L.tileLayer(tileUrl(BASEMAPS[t][0]),{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19})}
+function labelTilesFor(t){return L.tileLayer(tileUrl(BASEMAPS[t][1]),{subdomains:'abcd',maxZoom:19,pane:'labels'})}
+let tiles=baseLayer(mapTheme).addTo(map);
+let labelTiles=labelTilesFor(mapTheme).addTo(map);
+const ICO_SUN='<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',ICO_MOON='<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+let themeBtn=null;
+function paintThemeBtn(){
+    if(!themeBtn)return;
+    const light=mapTheme==='light';
+    themeBtn.innerHTML=(light?ICO_MOON:ICO_SUN)+'<span>'+(light?'Dark map':'Light map')+'</span>';
+    themeBtn.setAttribute('aria-label',light?'Switch to the dark map':'Switch to the light map');
+}
+function setMapTheme(t,save){
+    mapTheme=t;
+    map.removeLayer(tiles);map.removeLayer(labelTiles);
+    tiles=baseLayer(t).addTo(map);labelTiles=labelTilesFor(t).addTo(map);
+    mapEl.classList.toggle('map-light',t==='light');
+    paintThemeBtn();
+    if(save){try{localStorage.setItem('crashmapsMapTheme',t)}catch(e){}}
+}
+const ThemeCtl=L.Control.extend({options:{position:'topright'},onAdd:function(){
+    const b=L.DomUtil.create('button','map-theme-btn');b.type='button';
+    L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);
+    b.addEventListener('click',()=>setMapTheme(mapTheme==='light'?'dark':'light',true));
+    themeBtn=b;paintThemeBtn();return b;
+}});
+new ThemeCtl().addTo(map);
+mapEl.classList.toggle('map-light',mapTheme==='light');
 let tileOk=false;
 tiles.on('tileload',()=>{tileOk=true});
 setTimeout(()=>{if(!tileOk)document.getElementById('mapFallback').classList.add('show')},3000);
@@ -1518,15 +1565,27 @@ corridorLayer.addTo(map);selLayer.addTo(map);markerLayer.addTo(map);labelLayer.a
 map.on('zoomend',function(){renderMarkers()});
 
 // Scroll-zoom only after a click into the map, so the page still scrolls; touch moves the map with two fingers
-const mapEl=map.getContainer();
 const hintEl=document.getElementById('mapHint');let hintT=null;
 function hint(t){hintEl.textContent=t;hintEl.classList.add('show');clearTimeout(hintT);hintT=setTimeout(()=>hintEl.classList.remove('show'),1400)}
 mapEl.addEventListener('mousedown',()=>map.scrollWheelZoom.enable());
 mapEl.addEventListener('mouseleave',()=>map.scrollWheelZoom.disable());
 mapEl.addEventListener('wheel',()=>{if(!map.scrollWheelZoom.enabled())hint('Click the map, then scroll to zoom')},{passive:true});
+// Touch (Dec 1): the two-finger hint shows only on a one-finger drag (12 px or more), never on a tap or a
+// two-finger gesture, and at most once per page visit. A short wait lets a late second finger cancel it.
 if(coarse){
-    mapEl.addEventListener('touchmove',e=>{if(e.touches.length===1)hint('Use two fingers to move the map')},{passive:true});
-    mapEl.addEventListener('touchstart',e=>{if(e.touches.length>1){clearTimeout(hintT);hintEl.classList.remove('show')}},{passive:true});
+    let tStart=null,multi=false,hintDone=false,hintWait=null;
+    mapEl.addEventListener('touchstart',e=>{
+        if(e.touches.length>1){multi=true;clearTimeout(hintWait);hintWait=null;clearTimeout(hintT);hintEl.classList.remove('show');return}
+        multi=false;tStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+    },{passive:true,capture:true});
+    mapEl.addEventListener('touchmove',e=>{
+        if(hintDone||multi||hintWait||!tStart||e.touches.length!==1)return;
+        const t=e.touches[0];
+        if(Math.hypot(t.clientX-tStart.x,t.clientY-tStart.y)<12)return;
+        hintWait=setTimeout(()=>{hintWait=null;if(multi||hintDone)return;hintDone=true;hint('Use two fingers to move the map')},150);
+    },{passive:true,capture:true});
+    // Capture phase: Leaflet stops touchstart on a hotspot it has just opened, which would hide the drag from a bubbling listener
+    mapEl.addEventListener('touchend',e=>{if(!e.touches.length)tStart=null},{passive:true,capture:true});
 }
 
 // Open fitted to the hotspots; the "All metro" reset uses the same call
@@ -1560,7 +1619,7 @@ function closePanel(ret){
 function openSpot(s,html,layer,isTop,kb){
     clearSel();
     const at=isTop?layer.getLatLng():L.latLng(s.lat,s.lon);
-    L.circleMarker(at,{radius:isTop?16:layer.getRadius()+4,color:'#fff',weight:3,opacity:1,fill:false,interactive:false}).addTo(selLayer);
+    L.circleMarker(at,{radius:isTop?16:layer.getRadius()+4,color:'#fff',weight:3,opacity:1,fill:false,interactive:false,className:'mk-white'}).addTo(selLayer);
     if(phoneMQ.matches){
         map.closePopup();
         panel.innerHTML='<button type="button" class="map-panel-close" aria-label="Close hotspot details"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+html;
@@ -1652,7 +1711,7 @@ function renderMarkers(){
             const icon=L.divIcon({html:'<div class="top-marker">'+dynRank+'</div>',className:'',iconSize:[24,24],iconAnchor:[12,12]});
             const at=topPos[idx]||L.latLng(s.lat,s.lon);
             if(map.latLngToLayerPoint(at).distanceTo(map.latLngToLayerPoint([s.lat,s.lon]))>3)
-                L.polyline([[s.lat,s.lon],at],{color:'#ffffff',weight:1,opacity:0.8,interactive:false}).addTo(markerLayer);
+                L.polyline([[s.lat,s.lon],at],{color:'#ffffff',weight:1,opacity:0.8,interactive:false,className:'mk-white'}).addTo(markerLayer);
             const lab=L.marker(at,{icon:icon,keyboard:true,riseOnHover:true,zIndexOffset:1000-dynRank}).addTo(labelLayer);
             const labEl=lab.getElement();
             if(labEl){labEl.setAttribute('role','button');labEl.setAttribute('aria-label','Number '+dynRank+': '+s.name+', '+fmtN(s.crashes)+' crashes. Press Enter for details.');}
@@ -1662,7 +1721,7 @@ function renderMarkers(){
         }
         const baseRadius=Math.max(4,4+(s.crashes/maxCrashes)*18);
         const radius=Math.max(3,Math.round(baseRadius*zoomScale));
-        const marker=L.circleMarker([s.lat,s.lon],{radius:radius,fillColor:chartColor('count'),fillOpacity:0.85,color:'#ffffff',weight:1,opacity:1}).addTo(markerLayer);
+        const marker=L.circleMarker([s.lat,s.lon],{radius:radius,fillColor:chartColor('count'),fillOpacity:0.85,color:'#ffffff',weight:1,opacity:1,className:'mk-white'}).addTo(markerLayer);
         marker.on('click',()=>openSpot(s,html,marker,false,false));
     });
     const me=document.getElementById('mapEmpty');
@@ -1721,7 +1780,7 @@ function highlightNearby(lat,lng,threshold){
     nearbyHighlights.clearLayers();
     const nearby=spots.filter(s=>Math.abs(s.lat-lat)<threshold&&Math.abs(s.lon-lng)<threshold);
     nearby.forEach(s=>{
-        L.circleMarker([s.lat,s.lon],{radius:26,fill:false,color:'rgba(255,255,255,0.7)',weight:4,opacity:1,interactive:false}).addTo(nearbyHighlights);
+        L.circleMarker([s.lat,s.lon],{radius:26,fill:false,color:'rgba(255,255,255,0.7)',weight:4,opacity:1,interactive:false,className:'mk-halo'}).addTo(nearbyHighlights);
         L.circleMarker([s.lat,s.lon],{radius:26,fill:false,color:chartColor('count'),weight:2,opacity:1,dashArray:'6,4',interactive:false}).addTo(nearbyHighlights);
     });
     return nearby.length;
@@ -1803,14 +1862,14 @@ async function doCommute(){
         if(!rd.routes||!rd.routes.length){msg('warn','Could not find a driving route between those addresses.');return}
         const coords=rd.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
         // The commute route is white, 3 px, dashed
-        commuteRoute=L.polyline(coords,{color:'#ffffff',weight:3,opacity:1,dashArray:'6,6',interactive:false}).addTo(map);
+        commuteRoute=L.polyline(coords,{color:'#ffffff',weight:3,opacity:1,dashArray:'6,6',interactive:false,className:'mk-white'}).addTo(map);
         const pinIcon=(label)=>L.divIcon({html:'<div class="pin-marker ab">'+label+'</div>',className:'',iconSize:[26,26],iconAnchor:[13,13]});
         L.marker([fromP.lat,fromP.lon],{icon:pinIcon('A'),keyboard:false,interactive:false}).addTo(commuteMarkers);
         L.marker([toP.lat,toP.lon],{icon:pinIcon('B'),keyboard:false,interactive:false}).addTo(commuteMarkers);
         const near=spots.map(s=>({s,c:spotCrashes(s)})).filter(it=>it.c>0&&routeDistM(it.s.lat,it.s.lon,coords)<=QUARTER_MILE_M)
             .sort((a,b)=>b.c-a.c||a.s.name.localeCompare(b.s.name));
         near.forEach(it=>{
-            L.circleMarker([it.s.lat,it.s.lon],{radius:20,fill:false,color:'rgba(255,255,255,0.7)',weight:4,opacity:1,interactive:false}).addTo(commuteMarkers);
+            L.circleMarker([it.s.lat,it.s.lon],{radius:20,fill:false,color:'rgba(255,255,255,0.7)',weight:4,opacity:1,interactive:false,className:'mk-halo'}).addTo(commuteMarkers);
             L.circleMarker([it.s.lat,it.s.lon],{radius:20,fill:false,color:chartColor('count'),weight:2,opacity:1,dashArray:'6,4',interactive:false}).addTo(commuteMarkers);
         });
         if(lgCommute)lgCommute.hidden=false;
