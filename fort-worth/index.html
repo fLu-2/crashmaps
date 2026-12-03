@@ -495,7 +495,7 @@ main>.sec{margin-top:8px;scroll-margin-top:calc(var(--frame-h) + 8px)}
 .st-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .st-lbl{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px;font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .st-line{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
-.st-v{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:18px;font-weight:700;color:var(--text);flex-shrink:0;line-height:1.3}.st-v.deaths{color:var(--deaths)}
+.st-v{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:18px;font-weight:700;color:var(--text);flex-shrink:0;line-height:1.3}.st-v.deaths{color:var(--deaths)}.st-v.name{font-family:'DM Sans','DM Sans Fallback',sans-serif}
 .st-d{font-size:14px;color:#a7acc2;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .st-yr{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px;font-weight:400;letter-spacing:normal;text-transform:none;color:var(--text-dim)}
 .st-act{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;color:var(--accent);font-size:14px;font-weight:600;line-height:1}
@@ -877,7 +877,7 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 <div class="meth-card"><div class="meth-title"><div class="dot"></div>TxDOT CRIS (Crash Records Information System)</div><div class="meth-text">Crash records from the Texas Department of Transportation via CRIS public data extract. 33,855 records for 2025, covering 6 city groups in the Fort Worth metro area.<br><br><a href="https://www.txdot.gov/data-maps/crash-reports-records/crash-data-analysis-statistics.html" target="_blank" rel="noopener noreferrer">TxDOT CRIS &rarr;</a></div></div>
 <div class="meth-card"><div class="meth-title"><div class="dot"></div>Vision Zero Fort Worth</div><div class="meth-text">Fort Worth adopted Vision Zero in 2020, prioritizing high-injury network improvements and pedestrian safety across the city.<br><br><a href="https://www.fortworthtexas.gov/departments/tpw/mtp" target="_blank" rel="noopener noreferrer">Master Transportation Plan (Vision Zero Safety Action Plan) &rarr;</a></div></div>
 <div class="meth-card"><div class="meth-title"><div class="dot"></div>TxDOT Safety Data</div><div class="meth-text">Statewide crash data analysis, safety planning, and roadway improvement programs from the Texas Department of Transportation.<br><br><a href="https://www.txdot.gov/data-maps/crash-reports-records.html" target="_blank" rel="noopener noreferrer">TxDOT Safety &rarr;</a></div></div>
-<div class="src-updated"><span class="su-date">Last updated <span class="su-val">Dec 1, 2026</span></span><a class="su-link" href="../changes/#fort-worth">What changed<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+<div class="src-updated"><span class="su-date">Last updated <span class="su-val">Dec 3, 2026</span></span><a class="su-link" href="../changes/#fort-worth">What changed<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
 </div>
 </div></section>
 
@@ -907,7 +907,7 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 // The page's data is in dashboard.json, fetched after the first paint; the street-lookup grid (grid.json)
 // only when someone uses the lookup. Chart.js loads when the first chart nears the screen, Leaflet when the
 // map does, and each chart is built only as it nears the screen, in a box whose size is already set.
-const PAGE_DATA='dashboard.json?v=f95158ae8b',GRID_DATA='grid.json?v=e4961c404d';
+const PAGE_DATA='dashboard.json?v=93f10c8a74',GRID_DATA='grid.json?v=e4961c404d';
 const _scripts={};
 function loadScript(src){return _scripts[src]||(_scripts[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete _scripts[src];no(new Error('load '+src))};document.head.appendChild(s)}))}
 function loadCSS(href){if(document.querySelector('link[href="'+href+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)}
