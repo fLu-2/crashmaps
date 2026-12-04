@@ -179,7 +179,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 }
 
 /* Search, under the map: dashboards (opens the page) and states (zooms the map) */
-.finder{position:relative;max-width:720px;margin:20px auto 0}
+/* The search band (Dec 4, 2026): its own full-width section after the map, 48 px below the legend line */
+.find-band{margin-top:48px;padding:40px 0 36px;background:#0d0f16;border-top:1px solid #1c1f2e;border-bottom:1px solid #1c1f2e;text-align:center;scroll-margin-top:72px}
+.find-band .sec-label{margin-bottom:8px}
+.find-title{font-family:'Playfair Display','Playfair Display Fallback',serif;font-size:24px;font-weight:700;line-height:1.25}
+.finder{position:relative;max-width:720px;margin:16px auto 0;text-align:left}
 .finder-box{position:relative;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 6px 0 48px;background:var(--fill);border:1px solid #3a3f55;border-radius:var(--r-card);box-shadow:0 8px 32px rgba(0,0,0,.35);transition:var(--t-color)}
 .finder-box:hover{border-color:var(--text-dim)}
 .finder-box:focus-within{border-color:var(--accent)}
@@ -198,10 +202,10 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .fo-meta{font-size:13px;color:var(--text-dim)}
 #finderList .ico{color:var(--text-dim);transition:color var(--ease),transform var(--ease)}
 .m-dot.gray{background:#3a3f55}
-.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:16px;font-size:13px;color:var(--text-dim)}
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:18px;font-size:13px;color:var(--text-dim)}
 .hero-stats b{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:13px;font-weight:500;color:var(--text)}
 .hero-stats b.d{color:var(--deaths)}
-@media(max-width:700px){.finder{margin-top:12px}.finder-box .btn-primary{display:none}.finder-box{padding-right:12px}.hero-stats{justify-content:flex-start;gap:6px 18px;margin-top:12px}}
+@media(max-width:700px){.finder-box .btn-primary{display:none}.finder-box{padding-right:12px}.hero-stats{gap:6px 18px}}
 .nat-note{max-width:760px;margin:-8px 0 20px;font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.6}
 
 /* Shared controls: buttons, form fields, messages (the request form and the contact form) */
@@ -373,6 +377,13 @@ footer a:hover{color:var(--text)}
             </div>
             <aside class="rail" id="rail" aria-label="Dashboards by state"><div class="rail-in" id="railIn" aria-live="polite"></div></aside>
         </div>
+    </div>
+</section>
+
+<section class="find-band" id="find" aria-labelledby="findTitle">
+    <div class="wrap">
+        <div class="sec-label">Find a city</div>
+        <h2 class="find-title" id="findTitle">Search any city, town or county</h2>
         <div class="finder" id="finder" role="search">
             <form class="finder-box" id="finderForm" autocomplete="off">
                 <svg class="ico ico-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
