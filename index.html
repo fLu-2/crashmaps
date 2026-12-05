@@ -92,12 +92,14 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:stretch}
 .mapwrap{position:relative}
 #usMap{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-#usMap .st{fill:#2a3145;stroke:#262a3b;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill var(--ease);outline:none!important}
+#usMap .st{fill:#2a3145;stroke:#262a3b;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill 140ms ease-out;outline:none!important}
 #usMap .st.hov,#usMap .st:focus-visible,#usMap .st.on{fill:#3b4561}
 #usMap .st.on.dim{fill:#242a3c}
 #usMap .st.gray{fill:#151824;fill-opacity:1}
 #usMap .st.gray.hov,#usMap .st.gray.on,#usMap .st.gray:focus-visible{fill:#262b3e}
-#usMap .st-out{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#usMap .st-out{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;transition:stroke-opacity 140ms ease-out;animation:mapFade 140ms ease-out}
+#usMap .st-out.ghost{stroke-opacity:.35}
+@keyframes mapFade{from{opacity:0}to{opacity:1}}
 #usMap .st-out.focus{stroke:var(--accent)}
 #usMap .cov{cursor:pointer;transition:fill-opacity var(--ease)}
 #usMap .cov.hot{fill-opacity:.78}
@@ -122,7 +124,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 /* The rail: an open column beside the map, its height fixed to the map's, so the page never changes length on hover.
    The content scrolls inside; the scrollbar's space is reserved, invisible at rest, faint on hover, brighter while scrolling */
 .rail{position:relative;min-height:0}
-.rail-in{position:absolute;inset:0;overflow:auto;border-left:1px solid var(--border);padding:4px 0 6px 22px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.rail-in.fade{animation:mapFade 140ms ease-out}
+.rail-in.ghost{opacity:.55}
+.rail-in{transition:opacity 140ms ease-out;position:absolute;inset:0;overflow:auto;border-left:1px solid var(--border);padding:4px 0 6px 22px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:transparent transparent}
 .rail-in:hover{scrollbar-color:#2a2e40 transparent}
 .rail-in.scrolling{scrollbar-color:#5c6178 transparent}
 .rail-in::-webkit-scrollbar{width:6px}
@@ -641,7 +645,7 @@ var USMAP={"metros":[{"slug":"austin","name":"Austin","state":"Texas","color":"#
     var dots={},cores={};[].forEach.call(svg.querySelectorAll('.dot'),function(c){dots[c.getAttribute('data-m')]=c});
     [].forEach.call(svg.querySelectorAll('.core'),function(c){cores[c.getAttribute('data-c')]=c});
     var canHover=matchMedia('(hover:hover) and (pointer:fine)'),phone=matchMedia('(max-width:700px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-    var view=[0,0,W,H],zTarget=null,anim=0,pinned=null,shown=null,focused=null,hideT=0,COV=null,LBL={},tip=null,back=null;
+    var view=[0,0,W,H],zTarget=null,anim=0,pinned=null,shown=null,focused=null,hideT=0,ghost=false,outN=null,COV=null,LBL={},tip=null,back=null;
     var rail=document.getElementById('rail'),jump=document.getElementById('stateChips');
     // Phones show the lower 48 (USMAP.l48); desktop the whole map. Dots a little larger and labels 12.5 px on phones
     function base(){return phone.matches?USMAP.l48.slice():[0,0,W,H]}
@@ -679,12 +683,15 @@ var USMAP={"metros":[{"slug":"austin","name":"Austin","state":"Texas","color":"#
         var z=isZoomed();
         paths.forEach(function(p){
             var n=p.getAttribute('data-s');
-            p.classList.toggle('on',n===shown);
+            p.classList.toggle('on',n===shown&&!(ghost&&!pinned));
             p.classList.toggle('dim',z&&n===pinned);
             p.classList.toggle('faded',z&&n!==pinned&&covered(n));
         });
         var o=focused&&focused!==shown?focused:shown;
-        gOut.innerHTML=o?'<path class="st-out'+(o===focused&&o!==shown?' focus':'')+'" d="'+pathOf[o].getAttribute('d')+'"></path>':'';
+        // The outline element is kept while it marks the same state, so it fades in once and dims by transition
+        if(o!==outN){outN=o;gOut.innerHTML=o?'<path class="st-out" d="'+pathOf[o].getAttribute('d')+'"></path>':''}
+        var op=gOut.firstChild;
+        if(op){op.classList.toggle('focus',o===focused&&o!==shown);op.classList.toggle('ghost',ghost&&!pinned&&o===shown)}
     }
     function covData(){if(!COV)COV=JSON.parse(document.getElementById('usmapCov').textContent);return COV}
     function drawCov(n){
@@ -765,7 +772,7 @@ var USMAP={"metros":[{"slug":"austin","name":"Austin","state":"Texas","color":"#
             b.setAttribute('aria-label',a[0]+': '+byState[a[0]].length+' dashboard'+(byState[a[0]].length>1?'s':''));
             b.innerHTML='<i style="background:'+s.color+'"></i>'+s.ab;
             b.addEventListener('mouseenter',function(){if(canHover.matches&&!hoverBlocked())hoverIn(a[0])});
-            b.addEventListener('mouseleave',hoverOut);
+            b.addEventListener('mouseleave',leaveCovered);
             b.addEventListener('click',function(e){e.stopPropagation();choose(a[0])});
             wrap.appendChild(b);
         });
@@ -777,6 +784,11 @@ var USMAP={"metros":[{"slug":"austin","name":"Austin","state":"Texas","color":"#
         tip.textContent=text;tip.style.left=(r.left-w.left+r.width/2)+'px';tip.style.top=(r.top-w.top)+'px';tip.hidden=false;
     }
     function hideTip(){if(tip)tip.hidden=true}
+    function grayTag(p,n){
+        showTip(p,n+' · no dashboard yet · click to request');
+        var r=p.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+        tip.style.left=(r.left-w.left+r.width/2)+'px';tip.style.top=(r.top-w.top+r.height/2)+'px';
+    }
 
     /* ---------- panels: the rail (beside the map on desktop, under it on phones) ---------- */
     function keyRow(n,color,right){return '<div class="pn-head"><span class="pn-key"><span class="pn-bar" style="background:'+color+'"></span>'+esc(n)+'</span>'+right+'</div>'}
@@ -859,7 +871,22 @@ var USMAP={"metros":[{"slug":"austin","name":"Austin","state":"Texas","color":"#
         shown=n;syncStates();
         renderRail(n,isPinned);
     }
-    function hoverIn(n){clearTimeout(hideT);if(pinned)return;show(n,false)}
+    // Desktop hover (Dec 5, 2026; DESIGN_RULES.md, Landing map): a covered state fills the rail at once and its contents
+    // fade in over 140 ms. Leaving it for a gray state or empty map keeps it in the rail, dimmed; only leaving the map
+    // (or the rail) for 220 ms brings "Deadliest metros" back. Gray states never touch the rail: they show a tag.
+    function setGhost(g){ghost=g;railIn.classList.toggle('ghost',g);syncStates()}
+    function fadeRail(){if(reduce.matches)return;railIn.classList.remove('fade');void railIn.offsetWidth;railIn.classList.add('fade')}
+    function hoverIn(n){
+        clearTimeout(hideT);if(pinned)return;
+        if(n===shown){if(ghost)setGhost(false);return}
+        ghost=false;railIn.classList.remove('ghost');show(n,false);fadeRail();
+    }
+    function leaveCovered(){if(!pinned&&shown&&!ghost)setGhost(true)}
+    function enterState(n,p){
+        if(covered(n)){hoverIn(n);return}
+        if(pinned)return;
+        leaveCovered();grayTag(p,n);
+    }
     function hoverOut(){if(pinned||!shown)return;clearTimeout(hideT);hideT=setTimeout(function(){if(!pinned)close()},220)}
     function choose(n){
         hideSugg();clearTimeout(hideT);
@@ -869,7 +896,7 @@ var USMAP={"metros":[{"slug":"austin","name":"Austin","state":"Texas","color":"#
         show(n,true);syncChips();
     }
     function close(){
-        pinned=null;shown=null;hideTip();
+        pinned=null;shown=null;ghost=false;railIn.classList.remove('ghost');hideTip();
         if(zTarget||view[2]<base()[2]-.5)zoomTo(null);
         syncStates();renderRail(null);syncChips();
     }
@@ -877,8 +904,8 @@ var USMAP={"metros":[{"slug":"austin","name":"Austin","state":"Texas","color":"#
 
     paths.forEach(function(p){
         var n=p.getAttribute('data-s');
-        p.addEventListener('mouseenter',function(){if(!canHover.matches||hoverBlocked())return;p.classList.add('hov');hoverIn(n)});
-        p.addEventListener('mouseleave',function(){p.classList.remove('hov');hoverOut()});
+        p.addEventListener('mouseenter',function(){if(!canHover.matches||hoverBlocked())return;p.classList.add('hov');enterState(n,p)});
+        p.addEventListener('mouseleave',function(){p.classList.remove('hov');if(covered(n))leaveCovered();else if(!isZoomed())hideTip()});
         p.addEventListener('click',function(e){e.stopPropagation();choose(n)});
         p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(n)}});
         p.addEventListener('focus',function(){focused=n;syncStates()});
@@ -907,10 +934,13 @@ var USMAP={"metros":[{"slug":"austin","name":"Austin","state":"Texas","color":"#
         needMove=false;
         var t=e.target.closest&&e.target.closest('#usMap .st,.callout');
         if(!t||!canHover.matches||pinned)return;
-        if(t.classList.contains('st'))t.classList.add('hov');
-        hoverIn(t.getAttribute('data-s'));
+        if(t.classList.contains('st')){t.classList.add('hov');enterState(t.getAttribute('data-s'),t)}
+        else hoverIn(t.getAttribute('data-s'));
     });
-    railIn.addEventListener('mouseenter',function(){clearTimeout(hideT)});
+    // Back in the rail, the dimmed state is full strength again; on the map's empty space it dims
+    railIn.addEventListener('mouseenter',function(){clearTimeout(hideT);if(ghost)setGhost(false)});
+    wrap.addEventListener('mouseenter',function(){if(!canHover.matches)return;clearTimeout(hideT);leaveCovered()});
+    wrap.addEventListener('mouseleave',function(){if(!canHover.matches)return;if(!isZoomed())hideTip();hoverOut()});
     railIn.addEventListener('mouseleave',hoverOut);
     railIn.addEventListener('click',function(e){e.stopPropagation()});
     railIn.addEventListener('focusin',function(){if(!pinned&&shown){pinned=shown;clearTimeout(hideT)}});
