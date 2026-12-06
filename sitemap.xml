@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://crashmaps.org/</loc></url>
+  <url><loc>https://crashmaps.org/about/</loc></url>
   <url><loc>https://crashmaps.org/changes/</loc></url>
   <url><loc>https://crashmaps.org/austin/</loc></url>
   <url><loc>https://crashmaps.org/bend/</loc></url>
