@@ -21,8 +21,8 @@ body{font-family:'DM Sans','DM Sans Fallback',system-ui,sans-serif;background:va
 a{color:inherit;text-decoration:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* One link style (DESIGN_RULES.md): text color, 1 px #4a4f66 underline, accent on hover */
-.about-col p a,.cf-note a,.cf-callout a,.cf-faq a,footer .foot-note a,.nc-card a,.finder-panel .txt-link{color:var(--text);text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:2px;transition:var(--t-color)}
-.about-col p a:hover,.cf-note a:hover,.cf-callout a:hover,.cf-faq a:hover,footer .foot-note a:hover,.nc-card a:hover,.finder-panel .txt-link:hover{color:#fff;text-decoration-color:var(--accent)}
+.about-col p a,.cf-note a,.cf-callout a,.cf-faq a,.nc-card a,.finder-panel .txt-link{color:var(--text);text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:2px;transition:var(--t-color)}
+.about-col p a:hover,.cf-note a:hover,.cf-callout a:hover,.cf-faq a:hover,.nc-card a:hover,.finder-panel .txt-link:hover{color:#fff;text-decoration-color:var(--accent)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .ico{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -135,16 +135,43 @@ select.fld{cursor:pointer;-webkit-appearance:none;appearance:none;background-ima
 .nc-connect{font-size:13px;color:var(--text-dim)}
 .nc-sources{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px;color:var(--text-faint)}
 @media(max-width:768px){.nc-grid{grid-template-columns:repeat(2,1fr);gap:20px}.nc-val{font-size:20px}.nc-footer{flex-direction:column;gap:8px}}
+/* Credits and privacy (polish pass 3, Dec 7, 2026): the full text the footers link to */
+.fine-card{padding:20px;max-width:820px}
+.fine-card p{color:var(--text-dim);font-size:14px;line-height:1.65}
+.fine-card p+p{margin-top:10px}
+.fine-card strong{color:var(--text);font-weight:600}
+#credits,#privacy{scroll-margin-top:72px}
 /* FAQ */
 .cf-faq{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cf-faq h3{font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:15px;font-weight:600;color:var(--text);margin:0 0 6px}
 .cf-faq p{color:var(--text-dim);font-size:14px;font-weight:300;line-height:1.65}
 @media(max-width:768px){.cf-faq{grid-template-columns:1fr;gap:12px}}
 /* Footer */
-footer{margin-top:72px;padding-top:32px;padding-bottom:48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-faint);flex-wrap:wrap;gap:16px}
-footer a{color:var(--text-dim);transition:var(--t-color)}
-footer a:hover{color:var(--text)}
-.foot-note{flex:0 0 100%;width:100%;margin-top:8px}
+/* footer:start */
+/* Site footer (polish pass 3, Dec 7, 2026): one footer on every page, site_footer.py */
+footer.site-foot{margin-top:72px;padding-top:28px;padding-bottom:48px;border-top:1px solid #1c1f2e;font-family:'DM Sans','DM Sans Fallback',sans-serif;font-size:12px;line-height:1.6;color:#8b90a8;text-align:left}
+footer.site-foot a{color:#e8eaf0;text-decoration:none;transition:color 150ms ease-out}
+footer.site-foot a:hover{color:var(--accent)}
+footer.site-foot .ft-brand p a,footer.site-foot dd a{text-decoration:underline;text-decoration-color:#4a4f66;text-decoration-thickness:1px;text-underline-offset:2px}
+.ft-wm{font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:13px;color:#8b90a8}
+.ft-d{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.ft-brand p{margin:10px 0 0;max-width:300px}
+.ft-col{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ft-h{margin:0 0 2px;font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#8b90a8}
+.ft-m{display:none}
+@media(max-width:768px){
+footer.site-foot{margin-top:48px;padding-top:20px;padding-bottom:32px}
+.ft-d{display:none}.ft-m{display:block}
+.ft-links{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:12px;font-size:13px}
+.ft-links a{display:flex;align-items:center;min-height:24px}
+.ft-fold{margin-top:14px;border-top:1px solid #1c1f2e}
+.ft-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;color:#8b90a8}
+.ft-fold>summary::-webkit-details-marker{display:none}
+.ft-fold>summary svg{transition:transform 200ms ease-out}.ft-fold[open]>summary svg{transform:rotate(180deg)}
+.ft-fold dl{margin:4px 0 0}.ft-fold dt{color:#e8eaf0;font-weight:600}.ft-fold dd{margin:0 0 8px}
+}
+@media(prefers-reduced-motion:reduce){.ft-fold>summary svg{transition:none}}
+/* footer:end */
 </style>
 </head>
 <body>
@@ -262,18 +289,34 @@ footer a:hover{color:var(--text)}
         </div>
     </div>
 </section>
+<section class="sec wrap" id="credits">
+    <div class="sec-label">Credits</div>
+    <h2 class="sec-title">Disclaimer and data credits</h2>
+    <p class="sec-desc">Where the data and the map pieces come from, and what the site is not.</p>
+    <div class="card fine-card">
+        <p><strong>Unofficial.</strong> crashmaps is built from public agency crash records, which the agencies do not guarantee to be complete or accurate; it is not for legal use. No affiliation with any law firm, insurance company, or government agency.</p>
+        <p><strong>Crash data:</strong> each dashboard is built from one agency&rsquo;s public crash records, named at the foot of the dashboard and linked, with every other source it uses, from its Sources section.</p>
+        <p><strong>Boundaries:</strong> state and county boundaries on the landing map: U.S. Census Bureau (TIGER/Line cartographic boundaries).</p>
+        <p><strong>Street names and routes:</strong> intersection names and route lines &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors (ODbL).</p>
+        <p><strong>Map tiles:</strong> &copy; CARTO, &copy; OpenStreetMap contributors, credited on every dashboard map.</p>
+        <p><strong>Code libraries:</strong> the map uses Leaflet and the charts use Chart.js, both served from crashmaps.org with their licences.</p>
+    </div>
+</section>
+<section class="sec wrap" id="privacy">
+    <div class="sec-label">Privacy</div>
+    <h2 class="sec-title">Privacy</h2>
+    <p class="sec-desc">What each page loads, and what leaves your browser.</p>
+    <div class="card fine-card">
+        <p><strong>No tracking.</strong> No ads, analytics or cookies, and nothing you type is stored by crashmaps. The site is static pages with no backend.</p>
+        <p><strong>From crashmaps.org itself:</strong> fonts, the map library, the chart script and every dashboard&rsquo;s data. The landing page, this page and the change log load nothing from another site until you send a form.</p>
+        <p><strong>Forms:</strong> the contact form and the area request form are delivered by Formspree, which logs the request.</p>
+        <p><strong>Dashboard maps:</strong> the map fetches its tiles from CARTO, which sees your IP address. An address you search is sent to <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a>, and commute start and end points are sent to the public <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a> routing server. Those requests are subject to each service&rsquo;s privacy policy.</p>
+        <p><strong>Buy me a coffee:</strong> a plain link to buymeacoffee.com; nothing from it loads unless you click it.</p>
+    </div>
+</section>
 </main>
 
-<footer class="wrap">
-    <div style="font-family:'JetBrains Mono','JetBrains Mono Fallback',monospace">crashmaps</div>
-    <div>
-        <a href="../">All areas</a> &nbsp;&middot;&nbsp;
-        <a href="../changes/">What changed</a> &nbsp;&middot;&nbsp;
-        <a href="https://github.com/fLu-2/crashmaps" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;&middot;&nbsp;
-        <a href="https://buymeacoffee.com/flu.2" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
-    </div>
-    <div class="foot-note"><div style="max-width:760px;margin:0 auto;line-height:1.6;text-align:center">Unofficial. Built from public agency crash records, which the agencies do not guarantee to be complete or accurate; not for legal use.<br><strong>Privacy:</strong> no ads, analytics or cookies. Fonts come from crashmaps.org itself; nothing loads from another site until you send the form. The contact form is delivered by Formspree.</div></div>
-</footer>
+<footer class="wrap site-foot"><div class="ft-d"><div class="ft-brand"><span class="ft-wm">crashmaps</span><p>Unofficial. Built from public agency crash records.<br>Not for legal use.</p></div><nav class="ft-col" aria-label="Site"><div class="ft-h">Site</div><a href="../about/">About</a><a href="../about/#faq">Common questions</a><a href="../changes/">What changed</a></nav><nav class="ft-col" aria-label="Get in touch"><div class="ft-h">Get in touch</div><a href="../about/?type=city#contact">Request an area</a><a href="../about/#contact">Contact</a><a href="https://github.com/fLu-2/crashmaps" target="_blank" rel="noopener noreferrer">GitHub</a></nav><nav class="ft-col" aria-label="Fine print"><div class="ft-h">Fine print</div><a href="../about/#privacy">Privacy</a><a href="../about/#credits">Data credits</a><a href="https://buymeacoffee.com/flu.2" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></nav></div><div class="ft-m"><span class="ft-wm">crashmaps</span><nav class="ft-links" aria-label="Site"><a href="../about/">About</a><a href="../about/?type=city#contact">Request an area</a><a href="../about/#faq">Common questions</a><a href="../changes/">What changed</a><a href="https://github.com/fLu-2/crashmaps" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://buymeacoffee.com/flu.2" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></nav><details class="ft-fold"><summary>Disclaimer, credits and privacy <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><dl><dt>Unofficial</dt><dd>Built from public agency crash records, which the agencies do not guarantee to be complete or accurate. Not for legal use.</dd><dt>Credits</dt><dd>State and county boundaries: U.S. Census Bureau (TIGER/Line). <a href="../about/#credits">All credits</a></dd><dt>Privacy</dt><dd>No ads, analytics or cookies. Nothing loads from another site until you send a form (Formspree). <a href="../about/#privacy">Full privacy note</a></dd></dl></details></div></footer>
 
 <script>
 /* Header city switcher: same behaviour as the dashboards (disclosure button, arrows, Escape) */
@@ -310,6 +353,9 @@ footer a:hover{color:var(--text)}
         cityWrap.hidden=!isCity;cityInput.disabled=!isCity;cityInput.required=isCity;
         researchNote.hidden=typeSel.value!=='research';
     }
+    // The footer's "Request an area" link opens the form on that type (about/?type=city#contact)
+    var qt=new URLSearchParams(location.search).get('type');
+    if(qt&&typeSel.querySelector('option[value="'+qt+'"]'))typeSel.value=qt;
     typeSel.addEventListener('change',syncType);syncType();
     var loaded=Date.now();
     function fail(text){err.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg><span>'+text+'</span>';err.hidden=false}
