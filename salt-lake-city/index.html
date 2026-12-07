@@ -17,7 +17,9 @@
 <meta name="twitter:description" content="Wasatch Front traffic crashes, 2023 to 2025: an interactive map of crash hotspots, plus charts by time, severity and cause. Built from UDOT records.">
 <link rel="preload" href="../fonts/playfair-display-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://a.basemaps.cartocdn.com">
+<link rel="preload" href="../vendor/leaflet-1.9.4.css" as="style">
+<link rel="preload" href="../vendor/leaflet-1.9.4.js" as="script">
 <style>
 @font-face{font-family:'DM Sans Fallback';src:local('Arial'),local('ArialMT');size-adjust:106.69%;ascent-override:92.98%;descent-override:29.06%;line-gap-override:0%}@font-face{font-family:'Playfair Display Fallback';font-weight:700;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT');size-adjust:107.78%;ascent-override:100.39%;descent-override:23.29%;line-gap-override:0%}@font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New'),local('CourierNewPSMT');size-adjust:99.98%;ascent-override:102.02%;descent-override:30%;line-gap-override:0%}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/playfair-display-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--bg:#08090d;--bg-card:#0f1118;--card:#0f1118;--border:#1c1f2e;--text:#e8eaf0;--text-dim:#8b90a8;--text-faint:#8b90a8;--accent:#c9e07a;--accent-dim:rgba(201,224,122,.12);--chip:#1a1d2b;--link-line:#4a4f66;--r-card:12px;--r-ctl:8px;--r-bar:3px;--b-card:1px solid #1c1f2e;--b-ctl:1px solid #2a2e42;--h-compact:36px;--h-std:44px;--h-hero:48px;--ease:150ms ease-out;--t-color:color var(--ease),border-color var(--ease),background-color var(--ease),opacity var(--ease);--warn:#e0a23c;--ok:#22a565;--gutter:2rem;--frame-h:101px}
@@ -794,7 +796,7 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
     </div>
     <div class="route-list" id="commuteList" hidden></div>
     <div class="map-panel" id="mapPanel" hidden tabindex="-1" role="region" aria-label="Hotspot details"></div>
-    <details class="chart-notes map-notes"><summary><span class="mn-i"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></span><span class="mn-t">About this map &middot; 121 busiest spots shown</span></summary><div class="chart-notes-body"><p><strong class="lead-in">On the map:</strong> the 121 busiest spots in Wasatch Front, each with 85 or more crashes in 2023&ndash;&#8288;2025. Together they hold 15,375 of the 68,719 crashes. The Ped, Bike and Fatal filters choose among these 121.</p><p><strong class="lead-in">What it misses:</strong> on long, fast roads, crashes are spread out over miles, so no single spot builds up enough to be drawn, even where people have died. Those crashes still count in every total and chart.</p><p><strong class="lead-in">Street lookup:</strong> it counts spots with two or more crashes, so 5,120 crashes that were alone in their spot are left out of lookup results.</p><div class="m-legend-more"><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#9aa3b8" stroke-width="2" stroke-opacity=".55"/></svg>Highway</div><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#5b6174" stroke-width="2" stroke-opacity=".55"/></svg>Arterial</div></div><p><strong class="lead-in">Privacy:</strong> This page has no backend, no analytics, and no cookies, and nothing you type is stored by crashmaps. Fonts and data come from crashmaps.org itself. Loading the map and charts fetches scripts from cdnjs (Cloudflare) and map tiles from CARTO, and each of those services sees your IP address. An address you search is sent to <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a>, and commute start and end points are sent to the public <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a> routing server. Those requests are subject to each service&rsquo;s privacy policy.</p></div></details>
+    <details class="chart-notes map-notes"><summary><span class="mn-i"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></span><span class="mn-t">About this map &middot; 121 busiest spots shown</span></summary><div class="chart-notes-body"><p><strong class="lead-in">On the map:</strong> the 121 busiest spots in Wasatch Front, each with 85 or more crashes in 2023&ndash;&#8288;2025. Together they hold 15,375 of the 68,719 crashes. The Ped, Bike and Fatal filters choose among these 121.</p><p><strong class="lead-in">What it misses:</strong> on long, fast roads, crashes are spread out over miles, so no single spot builds up enough to be drawn, even where people have died. Those crashes still count in every total and chart.</p><p><strong class="lead-in">Street lookup:</strong> it counts spots with two or more crashes, so 5,120 crashes that were alone in their spot are left out of lookup results.</p><div class="m-legend-more"><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#9aa3b8" stroke-width="2" stroke-opacity=".55"/></svg>Highway</div><div class="lg-item lg-corr"><svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="#5b6174" stroke-width="2" stroke-opacity=".55"/></svg>Arterial</div></div><p><strong class="lead-in">Privacy:</strong> This page has no backend, no analytics, and no cookies, and nothing you type is stored by crashmaps. Fonts, the map library and data come from crashmaps.org itself. The map fetches its tiles from CARTO, and the charts fetch their script from cdnjs (Cloudflare) when you scroll to them; each of those services sees your IP address. An address you search is sent to <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a>, and commute start and end points are sent to the public <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a> routing server. Those requests are subject to each service&rsquo;s privacy policy.</p></div></details>
 </div>
 <div class="m-intro"><p class="hero-sub">Where, when, and why traffic crashes happen, built from UDOT crash records.</p><div style="margin-top:8px;font-size:.75rem;color:var(--text-faint);font-family:DM Sans,DM Sans Fallback,sans-serif"><strong style=color:var(--text-dim)>Other Wasatch Front</strong> refers to crashes in the metro area not assigned to a specific city.</div></div>
 <script>
@@ -1064,13 +1066,14 @@ Object.assign(ST,readState());_hold=!!ST.section;syncControls();
 // === LOADING (DESIGN_RULES.md, craft standard 9) ===
 // The page's data is in dashboard.json, fetched after the first paint; the street-lookup grid (grid.json)
 // only when someone uses the lookup. Chart.js loads when the first chart nears the screen, Leaflet when the
-// map does, and each chart is built only as it nears the screen, in a box whose size is already set.
+// map does (the head preloads it: the map is on the first screen), and each chart is built only as it nears the
+// screen, in a box whose size is already set.
 const PAGE_DATA='dashboard.json?v=9c03b23394',GRID_DATA='grid.json?v=733208b0c3';
 const _scripts={};
 function loadScript(src){return _scripts[src]||(_scripts[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete _scripts[src];no(new Error('load '+src))};document.head.appendChild(s)}))}
-function loadCSS(href){if(document.querySelector('link[href="'+href+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)}
+function loadCSS(href){if(document.querySelector('link[rel="stylesheet"][href="'+href+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)}
 let _leaf=null;
-function loadLeaflet(){if(!_leaf){loadCSS('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');_leaf=loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')}return _leaf}
+function loadLeaflet(){if(!_leaf){loadCSS('../vendor/leaflet-1.9.4.css');_leaf=loadScript('../vendor/leaflet-1.9.4.js')}return _leaf}
 let _chartLib=null;
 function needCharts(){return _chartLib||(_chartLib=loadScript('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js').then(chartSetup))}
 
@@ -1313,7 +1316,10 @@ const yoyLabels=["2023", "2024", "2025"];
 // === MAP AND TOP 10 CONTROLS: work before the data and the map library arrive ===
 syncControls();  // again, now that the Top 10 controls below the map exist
 let MAP=null,_mapP=null,DATA=null,spots=[];
-function ensureMap(){return _mapP||(_mapP=Promise.all([dataP,loadLeaflet()]).then(r=>{MAP=initMap(r[0]);return MAP}).catch(e=>{_mapP=null;throw e}))}
+// Phone speed (Dec 6, 2026): the map's first tiles are the page's largest paint on phones, so the base map and its tiles
+// start as soon as Leaflet is here, without waiting for dashboard.json; hotspots, corridors and the tools follow the data.
+// A retry is possible only while the map has not been created (Leaflet failed to load).
+function ensureMap(){return _mapP||(_mapP=loadLeaflet().then(()=>initMap(dataP)).then(m=>{MAP=m;return m}).catch(e=>{if(!document.getElementById('crashMap').classList.contains('leaflet-container'))_mapP=null;throw e}))}
 // One call after every filter change: controls, Top 10, map and the URL (a new history entry unless push:false)
 function applyFilters(o){o=o||{};syncControls();if(DATA)renderIntersectionTable();if(MAP)MAP.render(o);if(o.push!==false)writeHash(true)}
 const phoneMQ=window.matchMedia('(max-width:768px)');
@@ -1680,12 +1686,10 @@ renderIntersectionTable();
 // =========================================================================
 // === CRASH MAP ENGINE ===
 // =========================================================================
-function initMap(D){
-const spots=D.spots;
+function initMap(dataP){
 const mapCenter = [40.7608, -111.891];
 const mapZoom = 11;
 const cityZooms = {"all": {"center": [40.7608, -111.891], "zoom": 11}, "Midvale": {"center": [40.6282, -111.8914], "zoom": 13}, "Draper": {"center": [40.5114, -111.8929], "zoom": 13}, "Sandy": {"center": [40.5804, -111.8989], "zoom": 13}, "South Salt Lake": {"center": [40.713, -111.8957], "zoom": 13}, "Taylorsville": {"center": [40.6758, -111.9539], "zoom": 13}, "West Valley City": {"center": [40.7056, -111.9973], "zoom": 13}, "Other Wasatch Front": {"center": [40.4626, -111.9427], "zoom": 13}, "Murray": {"center": [40.6654, -111.8969], "zoom": 13}, "Salt Lake City": {"center": [40.7631, -111.9202], "zoom": 13}, "Kearns": {"center": [40.6591, -111.9922], "zoom": 13}, "West Jordan": {"center": [40.6211, -111.975], "zoom": 13}, "Herriman": {"center": [40.5152, -111.9944], "zoom": 13}, "Riverton": {"center": [40.5312, -111.9481], "zoom": 13}, "South Jordan": {"center": [40.5879, -111.9826], "zoom": 13}, "Magna": {"center": [40.6965, -112.0633], "zoom": 13}};
-const corridorData=D.corridors;
 const searchCity = 'Wasatch Front';
 
 let markerLayer=L.layerGroup();
@@ -1714,9 +1718,11 @@ function tileUrl(style){return 'https://{s}.basemaps.cartocdn.com/'+style+'/{z}/
 let mapTheme='dark';
 try{if(localStorage.getItem('crashmapsMapTheme')==='light')mapTheme='light'}catch(e){}
 // New layers on each switch: Leaflet 1.9's setUrl() redraws at a fractional zoom (zoomSnap 0.5) and asks for tiles that don't exist
-function baseLayer(t){return L.tileLayer(tileUrl(BASEMAPS[t][0]),{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19})}
-function labelTilesFor(t){return L.tileLayer(tileUrl(BASEMAPS[t][1]),{subdomains:'abcd',maxZoom:19,pane:'labels'})}
-let tiles=baseLayer(mapTheme).addTo(map);
+// The first screen's base tiles are the page's largest paint on phones: they ask for high fetch priority until they have loaded
+const HiTiles=L.TileLayer.extend({createTile:function(c,done){const t=L.TileLayer.prototype.createTile.call(this,c,done);if(this._hi)t.fetchPriority='high';return t}});
+function baseLayer(t){return new HiTiles(tileUrl(BASEMAPS[t][0]),{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'a',maxZoom:19})}
+function labelTilesFor(t){return L.tileLayer(tileUrl(BASEMAPS[t][1]),{subdomains:'a',maxZoom:19,pane:'labels'})}
+let tiles=baseLayer(mapTheme);tiles._hi=true;tiles.once('load',()=>{tiles._hi=false});tiles.addTo(map);
 let labelTiles=labelTilesFor(mapTheme).addTo(map);
 const ICO_SUN='<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',ICO_MOON='<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 let themeBtn=null;
@@ -1747,7 +1753,6 @@ tiles.on('tileload',()=>{tileOk=true});
 setTimeout(()=>{if(!tileOk)document.getElementById('mapFallback').classList.add('show')},3000);
 
 corridorLayer.addTo(map);selLayer.addTo(map);markerLayer.addTo(map);labelLayer.addTo(map);commuteMarkers.addTo(map);nearbyHighlights.addTo(map);
-map.on('zoomend',function(){renderMarkers()});
 
 // Scroll-zoom only after a click into the map, so the page still scrolls; touch moves the map with two fingers
 const hintEl=document.getElementById('mapHint');let hintT=null;
@@ -1774,12 +1779,20 @@ if(coarse){
 }
 
 // Open fitted to the hotspots; the "All metro" reset uses the same call
-const hotspotBounds=spots.length?L.latLngBounds(spots.map(s=>[s.lat,s.lon])):null;
+// (bounds of the spots in dashboard.json, written into the page so the tiles need not wait for it)
+const HOT_BOUNDS=[[40.46255, -112.06329], [40.81638, -111.85342]];
+const hotspotBounds=HOT_BOUNDS?L.latLngBounds(HOT_BOUNDS):null;
 function fitAll(animate){if(hotspotBounds)map.fitBounds(hotspotBounds,{padding:[40,40],animate:!!animate});else map.setView(mapCenter,mapZoom)}
 fitAll(false);
 cityZooms['all']={center:map.getCenter(),zoom:map.getZoom()};
 // A shared link with a region opens on that region
 if(ST.city!=='all'&&cityZooms[ST.city])map.setView(cityZooms[ST.city].center,cityZooms[ST.city].zoom,{animate:false});
+
+// === MAP DATA: hotspots, corridors and the tools, once dashboard.json is here ===
+return dataP.then(D=>{
+const spots=D.spots;
+const corridorData=D.corridors;
+map.on('zoomend',function(){renderMarkers()});
 
 // Corridors: 2 px at 55% in neutral grays, no glow
 function drawCorridors(){
@@ -2084,6 +2097,7 @@ function clearCommute(keepPanel){
     }
 }
 return {render,search:doSearch,commute:doCommute,clearCommute,resetSearch,hasPin:()=>!!searchMarker};
+});
 }
 
 // === STREET LOOKUP ===
@@ -2192,8 +2206,8 @@ function showReport(lat,lon,addr){
             miniMap=L.map(mapDiv,{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,keyboard:false});
             miniMap.attributionControl.setPrefix(false);
             miniMap.createPane('labels');miniMap.getPane('labels').style.zIndex=350;miniMap.getPane('labels').style.pointerEvents='none';
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png?key=cb1_5d5k_1_728050e3f77e99607f59bc94',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19}).addTo(miniMap);
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png?key=cb1_5d5k_1_728050e3f77e99607f59bc94',{subdomains:'abcd',maxZoom:19,pane:'labels'}).addTo(miniMap);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png?key=cb1_5d5k_1_728050e3f77e99607f59bc94',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'a',maxZoom:19}).addTo(miniMap);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png?key=cb1_5d5k_1_728050e3f77e99607f59bc94',{subdomains:'a',maxZoom:19,pane:'labels'}).addTo(miniMap);
             miniLayers=L.layerGroup().addTo(miniMap);
         }
         miniLayers.clearLayers();
@@ -2438,7 +2452,9 @@ document.querySelectorAll('.sw-card').forEach(card=>{
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(ST.section){ST.section=sectionKey(ST.section);_hold=!!ST.section}else _hold=false;
 const dataP=new Promise((ok,no)=>setTimeout(()=>fetch(PAGE_DATA).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(ok,no),0));
-dataP.then(D=>{DATA=D;spots=D.spots;startPage(D);
+// The rest of the page is built in its own task, after the map's hotspots when the map is ready first, so neither holds up the other
+const pageP=dataP.then(D=>new Promise(ok=>setTimeout(()=>ok(D),0)));
+pageP.then(D=>{DATA=D;spots=D.spots;startPage(D);
   // A shared link opens on its section once the sections above it have their final height
   if(_hold&&ST.section)requestAnimationFrame(()=>{goSection(ST.section);setTimeout(()=>{_hold=false},700)});
 }).catch(e=>{_hold=false;const le=document.getElementById('loadError');if(le)le.hidden=false;if(window.console)console.error(e)});
